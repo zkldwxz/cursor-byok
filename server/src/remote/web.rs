@@ -681,10 +681,12 @@ impl<'a> Session<'a> {
         }
         let mode = chat.mode();
         let session = chat.session().expect("a draft became a session above");
-        self.phones
+        let message_id = self
+            .phones
             .sessions
-            .send(session, text, mode, model)
+            .send(session, text.clone(), mode, model)
             .await?;
+        chat.transcript.said_with_id(&message_id, &text);
         Ok(())
     }
 

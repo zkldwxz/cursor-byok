@@ -728,7 +728,7 @@ impl Sessions {
         text: String,
         mode: pb::AgentMode,
         model: pb::RequestedModel,
-    ) -> Result<()> {
+    ) -> Result<String> {
         let message_id = Uuid::new_v4().to_string();
         self.modes.choose(message_id.clone(), mode);
         if self.ssh_route(session_id).is_some() {
@@ -739,7 +739,7 @@ impl Sessions {
                         pb::UserMessageAction {
                             user_message: Some(pb::UserMessage {
                                 text,
-                                message_id,
+                                message_id: message_id.clone(),
                                 mode: mode.into(),
                                 ..Default::default()
                             }),
@@ -752,21 +752,20 @@ impl Sessions {
                 requested_model: Some(model),
                 ..Default::default()
             };
-            return self
-                .session_call::<_, pb::SendAgentHostActionResponse>(
-                    session_id,
-                    "SendAction",
-                    &request,
-                )
-                .await
-                .map(drop);
+            self.session_call::<_, pb::SendAgentHostActionResponse>(
+                session_id,
+                "SendAction",
+                &request,
+            )
+            .await?;
+            return Ok(message_id);
         }
         let request = pb::SendAgentHostMessageRequest {
             session_id: session_id.into(),
             text,
             model_id: Some(model.model_id.clone()),
             requested_model: Some(model),
-            message_id: Some(message_id),
+            message_id: Some(message_id.clone()),
             ..Default::default()
         };
         self.session_call::<_, pb::SendAgentHostMessageResponse>(
@@ -774,8 +773,8 @@ impl Sessions {
             "SendMessage",
             &request,
         )
-        .await
-        .map(drop)
+        .await?;
+        Ok(message_id)
     }
 
     pub async fn stop(&self, session_id: &str, turn_id: &str) -> Result<()> {

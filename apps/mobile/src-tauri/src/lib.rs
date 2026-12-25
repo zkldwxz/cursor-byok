@@ -18,8 +18,8 @@ async fn dial(
 }
 
 #[tauri::command]
-fn say(connection: State<'_, Connection>, id: u32, text: String) {
-    connection.say(id, text);
+fn say(connection: State<'_, Connection>, id: u32, text: String) -> bool {
+    connection.say(id, text)
 }
 
 #[tauri::command]

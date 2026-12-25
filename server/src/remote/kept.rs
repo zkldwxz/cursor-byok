@@ -4,7 +4,7 @@ use std::collections::HashMap;
 use serde_json::Value;
 
 use crate::model::{
-    CanonicalMessage, ContentPart, MessageContent, Role, ToolCallContent, ToolResultContent,
+    CanonicalMessage, ContentPart, MessageContent, Origin, Role, ToolCallContent, ToolResultContent,
 };
 
 use super::transcript::{diff_head, file_name, tail, Todo, ToolView, Transcript};
@@ -77,6 +77,9 @@ fn first(messages: &[CanonicalMessage]) -> usize {
 
 /// What the person wrote: everything else in a user message is for the model.
 fn asked(message: &CanonicalMessage) -> Option<&str> {
+    if message.origin != Origin::User {
+        return None;
+    }
     let (Role::User, MessageContent::Parts { parts }) = (&message.role, &message.content) else {
         return None;
     };
@@ -274,6 +277,21 @@ mod tests {
         assert_eq!(rows[2]["tool"]["detail"], "main.rs");
         assert_eq!(rows[2]["status"], "loading");
         assert_eq!(shown(&messages, false)[2]["status"], Value::Null);
+    }
+
+    #[test]
+    fn runtime_notifications_are_not_shown_as_the_persons_words() {
+        let mut note = user(
+            "background",
+            "<system_notification>task_id: t1</system_notification>\n<user_query>Perform any follow-up actions required by the task result.</user_query>",
+        );
+        note.origin = Origin::Runtime;
+        let rows = shown(
+            &[note, user("ask", "<user_query>fix it</user_query>")],
+            false,
+        );
+        assert_eq!(rows.as_array().unwrap().len(), 1);
+        assert_eq!(rows[0]["text"], "fix it");
     }
 
     #[test]

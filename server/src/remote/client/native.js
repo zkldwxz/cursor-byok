@@ -77,7 +77,10 @@ export class AppSocket {
   }
 
   send(text) {
-    tauri.core.invoke("say", { id: this.#id, text });
+    tauri.core.invoke("say", { id: this.#id, text }).then(
+      (queued) => queued === false && this.#end(),
+      () => this.#end(),
+    );
   }
 
   close() {

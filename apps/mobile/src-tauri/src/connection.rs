@@ -56,11 +56,12 @@ impl Connection {
         Ok(id)
     }
 
-    pub fn say(&self, id: u32, text: String) {
+    /// Queues one message; false when this connection is gone and the page must reconnect.
+    pub fn say(&self, id: u32, text: String) -> bool {
         let current = self.0.lock().unwrap();
-        if let (true, Some(outbox)) = (current.id == id, &current.outbox) {
-            // Gone already: the page hears so by itself.
-            let _ = outbox.send(text);
+        match (current.id == id, &current.outbox) {
+            (true, Some(outbox)) => outbox.send(text).is_ok(),
+            _ => false,
         }
     }
 
@@ -162,6 +163,13 @@ mod tests {
         connection.say(old, "lost".into());
         connection.say(id, "kept".into());
         assert_eq!(now.receive().await.unwrap(), "kept");
+    }
+
+    #[tokio::test]
+    async fn a_message_on_a_gone_connection_is_reported_as_unsent() {
+        let (_host, connection, _computer, id, _page) = reached().await;
+        connection.hang_up(id);
+        assert!(!connection.say(id, "lost".into()));
     }
 
     #[tokio::test]

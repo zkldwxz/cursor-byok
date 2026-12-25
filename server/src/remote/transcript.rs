@@ -88,6 +88,9 @@ pub(super) struct Transcript {
     open: String,
     next_key: usize,
     pictures: HashMap<String, Picture>,
+    /// People's messages already shown, by Cursor's message id, so a message
+    /// accepted from the phone is not shown twice when Cursor appends it.
+    human_ids: std::collections::HashSet<String>,
 }
 
 impl Transcript {
@@ -145,6 +148,17 @@ impl Transcript {
     /// A whole message from the person.
     pub fn said(&mut self, text: &str) {
         self.push("human").text = text.into();
+    }
+
+    /// A message the phone sent, shown as soon as Cursor accepts it.
+    pub fn said_with_id(&mut self, message_id: &str, text: &str) {
+        if !message_id.is_empty() && !self.human_ids.insert(message_id.to_owned()) {
+            return;
+        }
+        self.close();
+        if !text.trim().is_empty() {
+            self.push("human").text = text.into();
+        }
     }
 
     pub fn thought(&mut self, text: &str) {
@@ -278,10 +292,14 @@ impl Transcript {
     }
 
     fn human(&mut self, user: &pb::UserMessage) {
-        self.close();
-        if !user.text.trim().is_empty() {
-            self.push("human").text = user.text.clone();
+        // Background task completions and other runtime notifications are
+        // stored as simulated user turns with prompt context around them;
+        // Cursor hides them on the computer, and the phone must not show them
+        // as words the person sent.
+        if user.is_simulated_msg == Some(true) {
+            return;
         }
+        self.said_with_id(&user.message_id, &user.text);
     }
 
     fn tool(&mut self, id: String, call: pb::ToolCall, done: bool) {
@@ -845,6 +863,64 @@ mod tests {
         assert_eq!(rows[0]["text"], "hi");
         assert_eq!(rows[1]["blocks"][0]["runs"][0]["text"], "hello");
         assert_eq!(rows[2]["blocks"][0]["runs"][0]["text"], "again");
+    }
+
+    fn appended(id: &str, text: &str, simulated: bool) -> Event {
+        update(Update::UserMessageAppended(pb::UserMessageAppendedUpdate {
+            user_message: Some(pb::UserMessage {
+                message_id: id.into(),
+                text: text.into(),
+                is_simulated_msg: simulated.then_some(true),
+                ..Default::default()
+            }),
+        }))
+    }
+
+    #[test]
+    fn background_task_notifications_are_not_shown_as_the_persons_words() {
+        let raw = "<timestamp>now</timestamp>\n<system_notification>\nThe following task has finished.\n\n<task>\nkind: shell\nstatus: success\ntask_id: t1\ntitle: build\n</task>\n</system_notification>\n<user_query>Perform any follow-up actions required by the task result.</user_query>";
+        let mut transcript = Transcript::default();
+        transcript.restore(vec![
+            pb::AgentConversationTurn {
+                user_message: Some(pb::UserMessage {
+                    message_id: "background-completed:shell:t1".into(),
+                    text: raw.into(),
+                    is_simulated_msg: Some(true),
+                    simulated_msg_reason: Some(
+                        pb::SimulatedMsgReason::BackgroundTaskCompletion as i32,
+                    ),
+                    simulated_message_metadata: Some(pb::user_message::SimulatedMessageMetadata {
+                        title: Some("build".into()),
+                        task_id: Some("t1".into()),
+                        ..Default::default()
+                    }),
+                    ..Default::default()
+                }),
+                ..Default::default()
+            },
+            pb::AgentConversationTurn {
+                user_message: Some(pb::UserMessage {
+                    message_id: "ask".into(),
+                    text: "fix it".into(),
+                    ..Default::default()
+                }),
+                ..Default::default()
+            },
+        ]);
+        transcript.apply(appended("background-completed:shell:t2", raw, true));
+        let rows = shown(&transcript);
+        assert_eq!(rows.as_array().unwrap().len(), 1);
+        assert_eq!(rows[0]["text"], "fix it");
+    }
+
+    #[test]
+    fn a_message_sent_from_the_phone_is_shown_once_when_cursor_appends_it() {
+        let mut transcript = Transcript::default();
+        transcript.said_with_id("m1", "hello");
+        transcript.apply(appended("m1", "hello", false));
+        let rows = shown(&transcript);
+        assert_eq!(rows.as_array().unwrap().len(), 1);
+        assert_eq!(rows[0]["text"], "hello");
     }
 
     #[test]
