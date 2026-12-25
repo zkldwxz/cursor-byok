@@ -1,7 +1,7 @@
 import { invoke } from "@tauri-apps/api/core";
 import type { CommitPromptLocale, Locale } from "../i18n/runtime";
 
-import type { CallFlame, ConversationCost, DiagnosticPack, FaultInput, Faults, PresetInput, Presets, ProviderPreset, Snapshot } from "./moonshot";
+import type { ConversationCost, DiagnosticPack, FaultInput, Faults, PresetInput, Presets, ProviderPreset } from "./moonshot";
 export type * from "./moonshot";
 
 export type ModelType = "openai" | "anthropic";
@@ -766,10 +766,8 @@ const post = jsonMethod("POST"), put = jsonMethod("PUT"), del = jsonMethod("DELE
 const idPart = encodeURIComponent;
 
 export const api = {
-  flame: (id: string, signal?: AbortSignal) => request<CallFlame>(`/llm-calls/${idPart(id)}/flame`, { signal }),
   conversationCost: (id: string, signal?: AbortSignal) => request<ConversationCost>(`/conversations/${idPart(id)}/cost`, { signal }),
   diagnosticPack: (id: string, signal?: AbortSignal) => request<DiagnosticPack>(`/conversations/${idPart(id)}/diagnostic-pack`, { signal }),
-  snapshot: (signal?: AbortSignal) => request<Snapshot>("/snapshot", { signal }),
   faults: (signal?: AbortSignal) => request<Faults>("/provider/faults", { signal }),
   saveFault: (rule: FaultInput) => put<Faults>("/provider/faults", rule),
   removeFault: (hash: string) => del<Faults>(`/provider/faults/${idPart(hash)}`),

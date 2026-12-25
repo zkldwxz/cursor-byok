@@ -26,16 +26,6 @@ use crate::{
 
 use super::ControlService;
 
-pub(super) async fn flame(
-    State(service): State<ControlService>,
-    Path(id): Path<String>,
-) -> Result<impl IntoResponse> {
-    Ok((
-        [(header::CACHE_CONTROL, "no-store")],
-        Json(service.call_flame(&id).await?),
-    ))
-}
-
 pub(super) async fn cost(
     State(service): State<ControlService>,
     Path(conversation_id): Path<String>,
@@ -94,69 +84,6 @@ pub(super) async fn diagnostic_pack(
 }
 
 impl ControlService {
-    async fn call_flame(&self, id: &str) -> Result<Value> {
-        let call = self
-            .store
-            .diagnostic_call(id)
-            .await?
-            .ok_or_else(|| Error::RunNotFound("provider call".into()))?;
-        let timing = if !call.detailed {
-            Vec::new()
-        } else if let Some(request_id) = id.strip_prefix("cursor:") {
-            self.store.cursor_trace_chunk_timing(request_id).await?
-        } else {
-            self.store.llm_chunk_timing(id).await?
-        };
-        let first_event_ms = timing.first().map(|(_, offset, _)| *offset).or_else(|| {
-            call.first_event_at_ms.map(|event| {
-                event
-                    .saturating_sub(call.request_started_at_ms.unwrap_or(call.created_at_ms))
-                    .max(0)
-            })
-        });
-        let mut previous = 0;
-        let chunks = timing
-            .into_iter()
-            .map(|(seq, offset, bytes)| {
-                let delta = offset.saturating_sub(previous).max(0);
-                previous = offset;
-                json!({"seq": seq, "offset_ms": offset, "delta_ms": delta, "bytes": bytes})
-            })
-            .collect::<Vec<_>>();
-
-        let mut result = json!({
-            "call_id": call.call_id,
-            "conversation_id": optional_id(&call.conversation_id),
-            "model_display_name": call.display_name,
-            "provider_type": call.provider_type,
-            "status": call_status(&call.status),
-            "detailed": call.detailed,
-            "started_at_ms": call.created_at_ms,
-            "finished_at_ms": call.finished_at_ms,
-            "duration_ms": call.duration_ms,
-            "queue_ms": call.queue_ms,
-            "ttfb_ms": call.ttfb_ms,
-            "first_event_ms": first_event_ms,
-            "ttfr_ms": call.ttfr_ms,
-            "ttft_ms": call.ttft_ms,
-            "input_tokens": call.input_tokens,
-            "cache_read_tokens": call.cache_read_tokens,
-            "cache_write_tokens": call.cache_write_tokens,
-            "output_tokens": call.output_tokens,
-            "cache_hit_ratio": cache_ratio(call.cache_read_tokens.unwrap_or(0), prompt_input(&call)),
-            "phases": phases(&call),
-            "chunks": chunks,
-        });
-        let secrets = self.diagnostic_secrets().await?;
-        scrub_json(
-            &mut result,
-            &secrets.redactor(),
-            &secrets.header_names,
-            false,
-        );
-        Ok(result)
-    }
-
     async fn conversation_diagnostic_pack(&self, id: &str) -> Result<Value> {
         let mut secrets = self.diagnostic_secrets().await?;
         let mut tx = self.store.pool().begin().await?;
@@ -315,30 +242,6 @@ fn call_status(status: &str) -> &str {
 
 fn optional_id(value: &str) -> Option<&str> {
     (!value.is_empty()).then_some(value)
-}
-
-fn phases(call: &LlmCallSummary) -> Vec<Value> {
-    let mut start_ms = 0;
-    [
-        ("queue", call.queue_ms),
-        ("ttfb", call.ttfb_ms),
-        ("first_valid", call.ttfr_ms),
-        ("ttft", call.ttft_ms),
-        ("stream", call.duration_ms),
-    ]
-    .into_iter()
-    .filter_map(|(name, time)| {
-        let mut end_ms = time?.max(start_ms);
-        if let Some(duration) = call.duration_ms {
-            end_ms = end_ms.min(duration.max(0));
-        }
-        let segment = json!({
-            "name": name, "start_ms": start_ms, "end_ms": end_ms, "duration_ms": end_ms - start_ms,
-        });
-        start_ms = end_ms;
-        Some(segment)
-    })
-    .collect()
 }
 
 fn prompt_input(call: &LlmCallSummary) -> i64 {

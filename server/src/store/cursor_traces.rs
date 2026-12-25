@@ -325,25 +325,6 @@ impl Store {
         rows.into_iter().map(trace_from_row).collect()
     }
 
-    pub(crate) async fn cursor_trace_chunk_timing(
-        &self,
-        request_id: &str,
-    ) -> Result<Vec<(i64, i64, i64)>> {
-        // Keep old traces readable: prior artifacts had only their creation time.
-        Ok(sqlx::query_as(
-            "SELECT a.seq, COALESCE(json_extract(a.metadata_json, '$.received_offset_ms'),
-                    max(a.created_at_ms - t.received_at_ms, 0)),
-                    COALESCE(json_extract(a.metadata_json, '$.byte_count'), length(b.data))
-             FROM cursor_run_trace_artifacts a
-             JOIN cursor_run_traces t USING (request_id)
-             JOIN blobs b ON b.blob_id = a.blob_id
-             WHERE a.request_id = ? AND a.artifact_type = 'run_sse_chunk' ORDER BY a.seq",
-        )
-        .bind(request_id)
-        .fetch_all(&self.pool)
-        .await?)
-    }
-
     pub(crate) async fn conversation_cursor_traces(
         tx: &mut SqliteConnection,
         conversation_id: &str,

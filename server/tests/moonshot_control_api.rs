@@ -211,8 +211,6 @@ async fn every_new_method_is_protected_by_the_same_origin_gate() {
     }
     let fixture = Fixture::new().await;
     for (method, path) in [
-        (Method::GET, "/snapshot"),
-        (Method::GET, "/llm-calls/call/flame"),
         (Method::GET, "/conversations/conv/cost"),
         (Method::GET, "/conversations/conv/diagnostic-pack"),
         (Method::GET, "/provider/faults"),
@@ -516,8 +514,8 @@ async fn recorded_call(
 }
 
 #[tokio::test]
-async fn flame_cost_and_snapshot_keep_the_frozen_fields_and_hide_credentials() {
-    if !run_in_isolated_home("flame_cost_and_snapshot_keep_the_frozen_fields_and_hide_credentials")
+async fn cost_and_diagnostic_pack_keep_the_frozen_fields_and_hide_credentials() {
+    if !run_in_isolated_home("cost_and_diagnostic_pack_keep_the_frozen_fields_and_hide_credentials")
     {
         return;
     }
@@ -619,23 +617,6 @@ async fn flame_cost_and_snapshot_keep_the_frozen_fields_and_hide_credentials() {
         "INSERT INTO model_prices(provider_url, model_id, input_per_million, output_per_million, currency, updated_at_ms)
          VALUES ('https://fixture.invalid', ?, 2, 5, 'USD', 0)"
     ).bind(&model.model_id).execute(store.pool()).await.unwrap();
-    let detail_flame = request(&api, Method::GET, "/llm-calls/detailed/flame", None).await;
-    assert_eq!(detail_flame["status"], "failed");
-    assert_eq!(detail_flame["ttfr_ms"], 15);
-    assert_eq!(
-        detail_flame["chunks"][1],
-        json!({"seq":2,"offset_ms":19,"delta_ms":7,"bytes":9})
-    );
-    assert_eq!(
-        detail_flame["phases"].as_array().unwrap().last().unwrap(),
-        &json!({
-            "name":"stream","start_ms":20,"end_ms":100,"duration_ms":80
-        })
-    );
-    let summary = request(&api, Method::GET, "/llm-calls/summary/flame", None).await;
-    assert_eq!(summary["chunks"], json!([]));
-    assert!(!summary["phases"].as_array().unwrap().is_empty());
-
     let cost = request(&api, Method::GET, "/conversations/fixture/cost", None).await;
     assert_eq!(cost["run_count"], 1);
     assert_eq!(cost["call_count"], 2);
@@ -694,32 +675,7 @@ async fn flame_cost_and_snapshot_keep_the_frozen_fields_and_hide_credentials() {
             "diagnostic pack leaked a fixture credential"
         );
     }
-    let snapshot = request(&api, Method::GET, "/snapshot", None).await;
-    assert_eq!(snapshot["version"], VERSION);
-    assert_eq!(snapshot["activity"]["calls_24h"], 2);
-    assert_eq!(
-        snapshot["activity"]["top_errors_24h"][0]["error_kind"],
-        "rate_limit"
-    );
-    assert_eq!(snapshot["gates"]["external_api"], true);
-    assert_eq!(snapshot["providers"][0]["p50_ttft_ms_24h"], 20);
-    assert_eq!(snapshot["providers"][0]["p95_ttft_ms_24h"], 40);
-    assert_eq!(snapshot["providers"][0]["total_tokens_24h"], 2250);
-    for secret in [
-        SYNTHETIC_KEY,
-        SYNTHETIC_HEADER,
-        "fixture-history-token",
-        "fixture-local-auth-value",
-        "fixture-obsolete-custom",
-        "fixture-group-credential",
-    ] {
-        assert!(
-            !snapshot.to_string().contains(secret),
-            "snapshot leaked a fixture credential"
-        );
-    }
     for path in [
-        "/llm-calls/missing/flame",
         "/conversations/missing/cost",
         "/conversations/missing/diagnostic-pack",
     ] {

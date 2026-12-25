@@ -178,3 +178,50 @@ pub(super) fn runtime_expression() -> &'static regex::Regex {
         regex::Regex::new(r"\{\{([A-Z_]+)\}\}").expect("valid runtime placeholder expression")
     })
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn minimal_prompt_names_grok_build_and_exposes_only_shell() {
+        let assets = PromptAssets::embedded().unwrap();
+        let minimal = assets.mode(Mode::Minimal);
+        assert!(
+            minimal.prompt.contains("Grok Build"),
+            "minimal prompt must name Grok Build"
+        );
+        assert!(
+            !minimal.prompt.contains("Cursor"),
+            "minimal prompt must not call the product Cursor"
+        );
+        assert!(
+            minimal.prompt.contains("minimal framework")
+                && minimal.prompt.contains("reply without calling a tool"),
+            "minimal prompt must carry the FreeHand minimal-framework framing"
+        );
+        assert!(
+            !minimal.prompt.contains("SemanticSearch")
+                && minimal
+                    .tools
+                    .iter()
+                    .all(|tool| tool.name != "SemanticSearch"),
+            "minimal mode must not expose SemanticSearch"
+        );
+        assert_eq!(
+            minimal
+                .tools
+                .iter()
+                .map(|tool| tool.name.as_str())
+                .collect::<Vec<_>>(),
+            ["Shell"]
+        );
+        assert!(
+            minimal
+                .tools
+                .iter()
+                .all(|tool| !tool.description.to_lowercase().contains("cursor")),
+            "minimal tool descriptions must not name Cursor"
+        );
+    }
+}

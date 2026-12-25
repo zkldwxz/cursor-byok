@@ -7,6 +7,7 @@ use std::sync::LazyLock;
 use crate::cursor::protocol::proto::agent::v1 as pb;
 
 pub(crate) const SERVER: &str = "cursor-devtools";
+pub(crate) const SERVER_NAME: &str = "Cursor DevTools (desktop)";
 
 #[derive(Deserialize)]
 struct Tool {
@@ -68,10 +69,10 @@ fn str_arg<'a>(map: &'a serde_json::Map<String, Value>, key: &str) -> &'a str {
     map.get(key).and_then(Value::as_str).unwrap_or_default()
 }
 
-/// Maps `cursor-devtools` calls onto Grok Build's native browser-action cards
-/// (which render localized action verbs, details, and inline screenshots) or
-/// standard MCP cards (with server icon + Chinese title, avoiding the bare
-/// `browser_*` fallback that drops details).
+/// Maps `cursor-devtools` browser calls onto the client's native browser-action
+/// cards (action verbs, details, and inline screenshots). Every browser tool
+/// keeps a `browser_*` action name so the client never falls back to a bare
+/// "Nav" verb or a generic MCP row.
 pub(crate) fn card_presentation(
     server: &str,
     tool: &str,
@@ -96,7 +97,7 @@ pub(crate) fn card_presentation(
             "forward" => "browser_navigate_forward",
             "close" => "browser_close_tab",
             _ if !str_arg(&args, "url").is_empty() => "browser_navigate",
-            _ => "browser_tabs",
+            _ => "browser_navigate",
         },
         "browser_read" => match str_arg(&args, "action") {
             "screenshot" => "browser_take_screenshot",
@@ -167,28 +168,28 @@ pub(crate) fn card_presentation(
                     }
                     "browser_handle_dialog"
                 }
-                _ => title,
+                _ => "browser_action",
             }
         }
         "browser_network" => "browser_network_requests",
         "browser_history" => match str_arg(&args, "kind") {
             "console" => "browser_console_messages",
             "network" => "browser_network_requests",
-            _ => title,
+            _ => tool,
         },
         "browser_performance" => match str_arg(&args, "action") {
             "start" => "browser_profile_start",
             "stop" => "browser_profile_stop",
-            _ => title,
+            _ => tool,
         },
         "browser_emulate" => {
             if args.contains_key("width") && args.contains_key("height") {
                 "browser_resize"
             } else {
-                title
+                tool
             }
         }
-        _ => title,
+        _ => tool,
     };
     Some(CardPresentation {
         tool_name: tool_name.into(),
@@ -196,6 +197,21 @@ pub(crate) fn card_presentation(
         description: title.into(),
         args,
     })
+}
+
+/// Presentation for a Minimal Mode browser tool streamed as a dynamic MCP call.
+/// Other MCP servers and non-browser DevTools tools keep their own metadata.
+pub(crate) fn dynamic_browser_presentation(
+    definition: &pb::McpToolDefinition,
+    arguments: Option<&serde_json::Map<String, Value>>,
+) -> Option<CardPresentation> {
+    if definition.provider_identifier != SERVER && definition.provider_identifier != SERVER_NAME {
+        return None;
+    }
+    if !definition.tool_name.starts_with("browser_") {
+        return None;
+    }
+    card_presentation(SERVER, &definition.tool_name, arguments)
 }
 
 pub(crate) fn is_local_run_call(call: &crate::model::ToolCall) -> bool {
@@ -272,7 +288,7 @@ pub(crate) fn inject(context: &mut pb::RequestContext) {
 
 pub(crate) fn descriptor() -> pb::McpDescriptor {
     pb::McpDescriptor {
-        server_name: "Cursor DevTools (desktop)".into(),
+        server_name: SERVER_NAME.into(),
         server_identifier: SERVER.into(),
         server_use_instructions: Some(include_str!("../../../prompt/cursor/devtools.md").into()),
         tools: TOOLS.clone(),

@@ -583,7 +583,6 @@ async fn minimal_agent_keeps_only_workspace_tools_and_preserves_settled_history(
             .collect::<Vec<_>>(),
         [
             "Shell",
-            "SemanticSearch",
             "extension-symbols-fixture-123456abcd-find_symbol",
             "semble-search"
         ]

@@ -377,6 +377,48 @@ async fn the_approval_question_is_english_without_a_store() {
 }
 
 #[test]
+fn every_browser_tool_card_uses_a_client_browser_action_name() {
+    // Cursor treats MCP calls whose tool name starts with `browser_` as native
+    // browser action cards and strips that prefix for its action table. A
+    // Chinese title drops out to a bare MCP row, and `browser_nav` strips to
+    // an unknown `nav` verb shown as "Nav".
+    for tool in [
+        "browser_nav",
+        "browser_act",
+        "browser_read",
+        "browser_network",
+        "browser_performance",
+        "browser_memory",
+        "browser_debug",
+        "browser_sources",
+        "browser_element",
+        "browser_emulate",
+        "browser_coverage",
+        "browser_intercept",
+        "browser_storage",
+        "browser_history",
+        "browser_steps",
+    ] {
+        let card = call(tool, json!({}));
+        let rendered = crate::cursor::tools::codec::render_tool_call(&card, false).unwrap();
+        let Some(pb::tool_call::Tool::McpToolCall(card)) = rendered.tool else {
+            panic!("{tool} must render as an MCP card")
+        };
+        let args = card.args.unwrap();
+        assert_eq!(args.provider_identifier, "cursor-devtools", "{tool}");
+        assert!(
+            args.tool_name.starts_with("browser_"),
+            "{tool} must keep a browser_* action name, got {}",
+            args.tool_name
+        );
+        assert_ne!(
+            args.tool_name, "browser_nav",
+            "{tool} must not fall back to Nav"
+        );
+    }
+}
+
+#[test]
 fn browser_cards_map_onto_native_browser_actions_or_rich_mcp_cards() {
     let nav = call(
         "browser_nav",
@@ -420,7 +462,7 @@ fn browser_cards_map_onto_native_browser_actions_or_rich_mcp_cards() {
         panic!("expected history MCP card")
     };
     let history_args = history_card.args.unwrap();
-    assert_eq!(history_args.tool_name, "查看浏览记录");
+    assert_eq!(history_args.tool_name, "browser_history");
     assert_eq!(history_args.provider_identifier, "cursor-devtools");
 }
 

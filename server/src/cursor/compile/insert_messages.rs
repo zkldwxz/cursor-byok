@@ -16,8 +16,9 @@ pub(super) const FOLLOW_UP: &str = concat!(
 );
 
 pub(super) const SHELL_FOLLOW_UP: &str = concat!(
-    "Briefly inform the user about the task result and perform any follow-up actions (if needed). ",
-    "If there's no follow-ups needed, don't explicitly say that."
+    "Perform any follow-up actions required by the task result. ",
+    "If the task finished as expected and nothing remains to do, do not reply and do not restate the result; ",
+    "an empty reply is fine."
 );
 
 #[derive(Debug)]

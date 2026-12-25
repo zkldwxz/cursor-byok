@@ -66,6 +66,7 @@ pub(super) fn tools(
             let mut route = context::mcp_route(&server, tool);
             if server.server_identifier == devtools::SERVER {
                 route.name = tool.tool_name.clone();
+                route.provider_identifier = devtools::SERVER.into();
             }
             let wire = pb::McpToolDefinition {
                 name: route.name.clone(),
@@ -101,6 +102,44 @@ fn from_workspace_extension(id: &str) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn minimal_browser_tools_stream_as_browser_action_cards() {
+        use crate::cursor::tools::codec;
+        let request = pb::AgentRunRequest::default();
+        let descriptor = devtools::descriptor();
+        let context = pb::RequestContext {
+            mcp_meta_tool_options: Some(pb::McpMetaToolOptions {
+                mcp_descriptors: vec![descriptor],
+                ..Default::default()
+            }),
+            ..Default::default()
+        };
+        let (online, _) = tools(&request, &mut context.clone(), true).unwrap();
+        assert!(!online.is_empty());
+        for (name, (definition, _)) in online {
+            assert_eq!(
+                definition.provider_identifier,
+                devtools::SERVER,
+                "{name} must carry the DevTools server identifier"
+            );
+            let placeholder = codec::dynamic_mcp_placeholder(&definition, "call-1");
+            let Some(pb::tool_call::Tool::McpToolCall(card)) = placeholder.tool else {
+                panic!("{name} must stream as an MCP card")
+            };
+            let args = card.args.unwrap();
+            assert_eq!(args.provider_identifier, devtools::SERVER, "{name}");
+            assert!(
+                args.tool_name.starts_with("browser_"),
+                "{name} must stream with a browser_* action name, got {}",
+                args.tool_name
+            );
+            assert_ne!(
+                args.tool_name, "browser_nav",
+                "{name} must stream as a mapped browser action"
+            );
+        }
+    }
 
     #[test]
     fn minimal_mode_only_exposes_browser_tools_while_the_extension_is_connected() {

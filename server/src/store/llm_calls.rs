@@ -912,16 +912,6 @@ impl Store {
             .collect()
     }
 
-    pub(crate) async fn llm_chunk_timing(&self, call_id: &str) -> Result<Vec<(i64, i64, i64)>> {
-        Ok(sqlx::query_as(
-            "SELECT seq, received_offset_ms, byte_count
-             FROM llm_call_response_chunks WHERE call_id = ? ORDER BY seq",
-        )
-        .bind(call_id)
-        .fetch_all(&self.pool)
-        .await?)
-    }
-
     pub(crate) async fn conversation_error_headers(
         tx: &mut SqliteConnection,
         conversation_id: &str,

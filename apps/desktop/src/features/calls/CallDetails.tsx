@@ -6,8 +6,6 @@ import { Icon } from "../../shared/ui/Icon";
 import { JsonEditor, formatStructuredText } from "../../shared/ui/JsonEditor";
 import { copyIcon } from "../../shared/ui/icons";
 import { useMessage } from "../../shared/ui/message";
-import { CallFlamePanel } from "./CallFlamePanel";
-import { Tabs } from "../../shared/ui/Tabs";
 import ui from "../../styles/Operator.module.scss";
 import { TokenBar } from "./TokenBar";
 import { callErrorLabel, callStatusLabel, formatCallBytes } from "./callDiagnostics";
@@ -36,10 +34,9 @@ function useCopyCallText() {
 }
 
 export function CallDetails({call,dark}:{call:LlmCall;dark:boolean}) {
-  return <div className={[styles.root, isFailed(call) && styles.failed].filter(Boolean).join(" ")}><Tabs items={[
-    {value:"facts",label:t("调用详情"),content:<CallFacts call={call} dark={dark}/>},
-    {value:"flame",label:t("火焰图 / TTFT"),content:<CallFlamePanel call={call} dark={dark}/>},
-  ]}/></div>;
+  return <div className={[styles.root, isFailed(call) && styles.failed].filter(Boolean).join(" ")}>
+    <CallFacts call={call} dark={dark}/>
+  </div>;
 }
 
 function CallFacts({ call, dark }: { call: LlmCall; dark: boolean }) {

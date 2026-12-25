@@ -137,9 +137,7 @@ impl ToolDispatcher {
                 dispatched.push(validation_failure(call, error.clone()));
                 continue;
             }
-            if context.minimal_mode
-                && !matches!(call.name.as_str(), "Shell" | "SemanticSearch")
-                && !dynamic_mcp.contains_key(&call.name)
+            if context.minimal_mode && call.name != "Shell" && !dynamic_mcp.contains_key(&call.name)
             {
                 dispatched.push(validation_failure(
                     call,

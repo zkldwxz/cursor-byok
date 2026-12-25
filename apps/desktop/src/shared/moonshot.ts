@@ -1,39 +1,4 @@
 //! Wire types for the desktop diagnostic and provider management endpoints.
-export interface FlamePhase {
-  name: string;
-  start_ms: number;
-  end_ms: number;
-  duration_ms: number;
-}
-export interface FlameChunk {
-  seq: number;
-  offset_ms: number;
-  delta_ms: number;
-  bytes: number;
-}
-export interface CallFlame {
-  call_id: string;
-  conversation_id: string | null;
-  model_display_name: string;
-  provider_type: string;
-  status: string;
-  detailed: boolean;
-  started_at_ms: number;
-  finished_at_ms: number | null;
-  duration_ms: number | null;
-  queue_ms: number | null;
-  ttfb_ms: number | null;
-  first_event_ms: number | null;
-  ttfr_ms: number | null;
-  ttft_ms: number | null;
-  input_tokens: number | null;
-  cache_read_tokens: number | null;
-  cache_write_tokens: number | null;
-  output_tokens: number | null;
-  cache_hit_ratio: number | null;
-  phases: FlamePhase[];
-  chunks: FlameChunk[];
-}
 export type FaultMode = "error" | "timeout" | "stall" | "garbage";
 export interface FaultInput {
   model_hash: string;
@@ -111,45 +76,4 @@ export interface DiagnosticPack {
   calls: unknown[];
   traces: unknown[];
   redacted: true;
-}
-export interface Snapshot {
-  generated_at_ms: number;
-  version: string;
-  service: {
-    uptime_ms: number;
-    remote_enabled: boolean;
-    remote_devices: number;
-    active_fault_rules: number;
-    trace_dropped_events: number;
-  };
-  providers: {
-    model_hash: string;
-    display_name: string;
-    provider_type: string;
-    group_name: string | null;
-    fault_mode: string | null;
-    calls_24h: number;
-    success_rate_24h: number | null;
-    p50_ttft_ms_24h: number | null;
-    p95_ttft_ms_24h: number | null;
-    cache_read_ratio_24h: number | null;
-    total_tokens_24h: number;
-  }[];
-  activity: {
-    running_runs: number;
-    running_calls: number;
-    calls_1h: number;
-    calls_24h: number;
-    error_calls_24h: number;
-    active_conversations_1h: number;
-    top_errors_24h: { error_kind: string; count: number; sample_call_id: string; sample_message: string | null }[];
-  };
-  gates: {
-    detailed_logging: boolean;
-    semantic_search: boolean;
-    cache_warmup: boolean;
-    minimal_mode: boolean;
-    external_api: boolean;
-  };
-  presets: { active_preset_id: string | null; total: number };
 }

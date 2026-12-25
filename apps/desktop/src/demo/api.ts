@@ -22,7 +22,7 @@ import type {
 } from "../shared/api";
 
 import { fail, installRoutes, type DemoRoutes } from "./router.ts";
-import { callFlame, conversationCost, estimatedCost, responseChunks, snapshot } from "./diagnostics.ts";
+import { conversationCost, estimatedCost, responseChunks } from "./diagnostics.ts";
 import { providerControls } from "./providerControls.ts";
 import { createPiDemo } from "./pi.ts";
 
@@ -341,19 +341,19 @@ export function installDemoApi() {
     "GET /llm-calls/summary": ({query}) => callSummaryDemo(query),
     "GET /llm-calls/:id": ({args:[id]}) => createCallDetail(findCall(id)),
     "GET /llm-calls/:id/diagnostic": ({args:[id]}) => createCallDetail(findCall(id)),
-    "GET /llm-calls/:id/flame": ({args:[id]}) => callFlame(findCall(id)),
     "GET /conversations/:id/cost": ({args:[id]}) => cost(id),
     "GET /conversations/:id/diagnostic-pack": ({args:[id]}) => {
       const summary = cost(id);
       const pack: DiagnosticPack = {version:"1.2.0",exported_at_ms:Date.now(),conversation_id:id,cost:summary,
         calls:summary.calls,traces:calls.filter(c=>c.conversation_id===id && c.detailed).map(c=>({
-          call_id:c.call_id,request_id:"trace-"+c.call_id,status:c.status,events:callFlame(c).chunks
+          call_id:c.call_id,request_id:"trace-"+c.call_id,status:c.status,
+          events:responseChunks(c).map((part, index, all) => ({
+            seq:part.seq,offset_ms:part.received_offset_ms,
+            delta_ms:part.received_offset_ms-(all[index-1]?.received_offset_ms??0),bytes:part.byte_count
+          }))
         })),redacted:true};
       return Response.json(pack,{headers:{"Content-Disposition":`attachment; filename="diagnostic-${id.replace(/[^\w-]/g,"_")}.json"`}});
     },
-    "GET /snapshot": () => snapshot(Date.now(),allModels(),calls,controls.rules().rules,controls.presets,{
-      detailed_logging:observability.get().detailed,semantic_search:semantic.get().enabled,cache_warmup:warmup.get().enabled,
-      minimal_mode:minimal.get().enabled,external_api:external.get().enabled},remoteEnabled,FIXED_NOW-26*3600000),
     "GET /overview": ({query}) => createOverview(query),
     "GET /harness/cursor/status": () => harnessStatus,
     "POST /harness/cursor/ca/initialize": () => harnessStatus,

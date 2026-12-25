@@ -39,7 +39,7 @@ export function AgentSettingsPage() {
         <div className={styles.settingRow}>
           <div>
             <strong>{t("极简模式")}</strong>
-            <small>{t("从下一轮 Agent 请求开始使用精简提示词，仅保留 Shell 和可用的代码检索、浏览器工具。")}</small>
+            <small>{t("从下一轮 Agent 请求开始使用精简提示词，仅保留 Shell，以及已配置的代码检索和浏览器工具。")}</small>
           </div>
           <Checkbox
             label={t("极简模式")}

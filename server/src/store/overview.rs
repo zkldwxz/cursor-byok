@@ -3,15 +3,14 @@
 use std::collections::BTreeMap;
 
 use chrono::Utc;
-use serde::Serialize;
-use sqlx::{query::Query, sqlite::SqliteArguments, Row, Sqlite, SqliteConnection};
+use sqlx::{query::Query, sqlite::SqliteArguments, Row, Sqlite};
 
 use crate::{
     model::{CurrencyCost, Overview, OverviewBucket, OverviewGranularity, OverviewMetrics},
     Result,
 };
 
-use super::{llm_calls::CALL_DIAGNOSIS, Store, MODEL_TEST_CALL_PREFIX};
+use super::{Store, MODEL_TEST_CALL_PREFIX};
 
 const OVERVIEW_DAYS: u64 = 365;
 const MAX_RANGE_BUCKETS: i64 = 60;
@@ -115,145 +114,7 @@ impl<'q> CallFilter<'q> {
     }
 }
 
-#[derive(Default, sqlx::FromRow)]
-pub(crate) struct ProviderWindow {
-    pub(crate) calls_24h: i64,
-    pub(crate) success_rate_24h: Option<f64>,
-    pub(crate) p50_ttft_ms_24h: Option<i64>,
-    pub(crate) p95_ttft_ms_24h: Option<i64>,
-    pub(crate) cache_read_ratio_24h: Option<f64>,
-    pub(crate) total_tokens_24h: i64,
-}
-
-#[derive(Serialize, sqlx::FromRow)]
-pub(crate) struct ErrorSample {
-    pub(crate) error_kind: String,
-    count: i64,
-    pub(crate) sample_call_id: String,
-    pub(crate) sample_message: Option<String>,
-    #[serde(skip)]
-    pub(crate) headers_json: Option<String>,
-    #[serde(skip)]
-    pub(crate) request_url: String,
-}
-
-#[derive(Serialize, sqlx::FromRow)]
-pub(crate) struct ActivityWindow {
-    running_runs: i64,
-    running_calls: i64,
-    calls_1h: i64,
-    calls_24h: i64,
-    error_calls_24h: i64,
-    active_conversations_1h: i64,
-    #[sqlx(skip)]
-    pub(crate) top_errors_24h: Vec<ErrorSample>,
-}
-
 impl Store {
-    pub(crate) async fn snapshot_provider_window(
-        tx: &mut SqliteConnection,
-        now: i64,
-    ) -> Result<BTreeMap<String, ProviderWindow>> {
-        let sql = format!(
-            "WITH recent AS MATERIALIZED (
-                SELECT model_hash, status, ttft_ms, {FRESH_INPUT_SQL} AS fresh_input,
-                    max(COALESCE(cache_read_tokens, 0), 0) AS cache_read,
-                    max(COALESCE(cache_write_tokens, 0), 0) AS cache_write,
-                    max(COALESCE(output_tokens, 0), 0) AS output,
-                    total_tokens
-                FROM llm_calls c
-                WHERE created_at_ms BETWEEN ?1 AND ?2 AND model_hash IS NOT NULL
-                    AND call_id NOT LIKE ?3 || '%'
-             ), usage AS (
-                SELECT model_hash, COUNT(*) AS calls_24h,
-                    SUM(status = 'completed') * 1.0 / NULLIF(SUM(status != 'running'), 0)
-                        AS success_rate_24h,
-                    SUM(cache_read) * 1.0 / NULLIF(SUM(fresh_input + cache_read + cache_write), 0)
-                        AS cache_read_ratio_24h,
-                    SUM(COALESCE(total_tokens, fresh_input + cache_read + cache_write + output))
-                        AS total_tokens_24h
-                FROM recent GROUP BY model_hash
-             ), latencies AS (
-                SELECT model_hash, ttft_ms,
-                    ROW_NUMBER() OVER (PARTITION BY model_hash ORDER BY ttft_ms) AS rank,
-                    COUNT(*) OVER (PARTITION BY model_hash) AS samples
-                FROM recent WHERE ttft_ms IS NOT NULL
-             ), percentiles AS (
-                SELECT model_hash,
-                    MAX(CASE WHEN rank = (samples + 1) / 2 THEN ttft_ms END) AS p50_ttft_ms_24h,
-                    MAX(CASE WHEN rank = (samples * 95 + 99) / 100 THEN ttft_ms END) AS p95_ttft_ms_24h
-                FROM latencies GROUP BY model_hash
-             )
-             SELECT usage.model_hash, calls_24h, success_rate_24h, p50_ttft_ms_24h,
-                p95_ttft_ms_24h, cache_read_ratio_24h, total_tokens_24h
-             FROM usage LEFT JOIN percentiles USING (model_hash)"
-        );
-        let rows = sqlx::query(&sql)
-            .bind(now.saturating_sub(DAY_MS))
-            .bind(now)
-            .bind(MODEL_TEST_CALL_PREFIX)
-            .fetch_all(tx)
-            .await?;
-        use sqlx::FromRow;
-        rows.iter()
-            .map(|row| Ok((row.try_get("model_hash")?, ProviderWindow::from_row(row)?)))
-            .collect()
-    }
-
-    pub(crate) async fn snapshot_activity(
-        tx: &mut SqliteConnection,
-        now: i64,
-    ) -> Result<ActivityWindow> {
-        let mut activity = sqlx::query_as::<_, ActivityWindow>(
-            "SELECT (SELECT COUNT(*) FROM runs WHERE status = 'running') AS running_runs,
-                (SELECT COUNT(*) FROM llm_calls WHERE status = 'running'
-                    AND call_id NOT LIKE ?4 || '%') AS running_calls,
-                COALESCE(SUM(created_at_ms >= ?3), 0) AS calls_1h,
-                COUNT(*) AS calls_24h,
-                COALESCE(SUM(status IN ('error', 'failed')), 0) AS error_calls_24h,
-                COUNT(DISTINCT CASE WHEN created_at_ms >= ?3 AND conversation_id != ''
-                    THEN conversation_id END) AS active_conversations_1h
-             FROM llm_calls
-             WHERE created_at_ms BETWEEN ?1 AND ?2 AND call_id NOT LIKE ?4 || '%'",
-        )
-        .bind(now.saturating_sub(DAY_MS))
-        .bind(now)
-        .bind(now.saturating_sub(HOUR_MS))
-        .bind(MODEL_TEST_CALL_PREFIX)
-        .fetch_one(&mut *tx)
-        .await?;
-        let sql = format!(
-            "WITH errors AS (
-                SELECT call_id, created_at_ms, error_message, {CALL_DIAGNOSIS} AS diagnosis
-                FROM llm_calls WHERE created_at_ms BETWEEN ?1 AND ?2
-                   AND status IN ('error', 'failed') AND call_id NOT LIKE ?3 || '%'
-             ), samples AS (
-                SELECT diagnosis AS error_kind,
-                    COUNT(*) OVER (PARTITION BY diagnosis) AS count,
-                    call_id AS sample_call_id, error_message AS sample_message,
-                    ROW_NUMBER() OVER (PARTITION BY diagnosis
-                        ORDER BY created_at_ms DESC, call_id DESC) AS rank
-                FROM errors
-             ), leading AS (
-                SELECT error_kind, count, sample_call_id, sample_message FROM samples
-                WHERE rank = 1 ORDER BY count DESC, error_kind LIMIT 8
-             )
-             SELECT leading.error_kind, leading.count, leading.sample_call_id,
-                leading.sample_message, r.headers_json, c.request_url
-             FROM leading
-             JOIN llm_calls c ON c.call_id = leading.sample_call_id
-             LEFT JOIN llm_call_requests r ON r.call_id = leading.sample_call_id
-             ORDER BY leading.count DESC, leading.error_kind"
-        );
-        activity.top_errors_24h = sqlx::query_as(&sql)
-            .bind(now.saturating_sub(DAY_MS))
-            .bind(now)
-            .bind(MODEL_TEST_CALL_PREFIX)
-            .fetch_all(tx)
-            .await?;
-        Ok(activity)
-    }
-
     pub async fn overview(
         &self,
         start_ms: Option<i64>,

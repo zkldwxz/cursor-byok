@@ -109,6 +109,44 @@ async fn malformed_provider_tool_json_is_kept_as_a_tool_validation_error() {
     assert_eq!(result.calls[0].arguments, json!({}));
 }
 
+#[tokio::test]
+async fn minimal_mode_rejects_semantic_search_calls() {
+    let runtime = CursorToolRuntime::default();
+    let dispatcher = ToolDispatcher::new(runtime);
+    let mut invocation = call("minimal-search", "SemanticSearch");
+    invocation.arguments = json!({"query": "fixture"});
+    let mut context = exec_context();
+    context.minimal_mode = true;
+    let dispatched = dispatcher
+        .start_batch(
+            &[invocation],
+            ToolBatchState {
+                completed: &HashSet::new(),
+                started: &HashSet::new(),
+                response_text: "",
+                response_thinking: "",
+            },
+            &[],
+            &BTreeMap::new(),
+            &context,
+        )
+        .await
+        .unwrap();
+    let completion = dispatched[0]
+        .completion
+        .as_ref()
+        .expect("minimal mode rejects SemanticSearch before dispatch");
+    assert!(completion.result().is_error);
+    assert!(
+        completion
+            .result()
+            .content
+            .contains("SemanticSearch is not available in Minimal Mode"),
+        "{}",
+        completion.result().content
+    );
+}
+
 #[test]
 fn dynamic_mcp_call_routes_to_the_captured_exec_message() {
     let call = ToolCall {

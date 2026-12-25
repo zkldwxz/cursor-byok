@@ -12,33 +12,6 @@
         }
       ]
     },
-    "002e3abb3c89e12f": {
-      "source": "首个文本 Token",
-      "kind": "text",
-      "placeholders": [],
-      "refs": [
-        {
-          "file": "features/calls/CallFlamePanel.tsx",
-          "line": 29,
-          "column": 14
-        }
-      ]
-    },
-    "00582527074afee7": {
-      "source": "预设：{count} 个 · 当前：{active}",
-      "kind": "template",
-      "placeholders": [
-        "count",
-        "active"
-      ],
-      "refs": [
-        {
-          "file": "features/snapshot/SnapshotPage.tsx",
-          "line": 220,
-          "column": 22
-        }
-      ]
-    },
     "0164f80178a2f12a": {
       "source": "全部模型",
       "kind": "text",
@@ -293,18 +266,6 @@
         }
       ]
     },
-    "05c518eb94a0ebab": {
-      "source": "次数",
-      "kind": "text",
-      "placeholders": [],
-      "refs": [
-        {
-          "file": "features/snapshot/SnapshotPage.tsx",
-          "line": 176,
-          "column": 32
-        }
-      ]
-    },
     "0640df514e3f74aa": {
       "source": "暂无上下文数据",
       "kind": "text",
@@ -527,11 +488,6 @@
           "file": "features/settings/RemoteControlCard.tsx",
           "line": 57,
           "column": 29
-        },
-        {
-          "file": "features/snapshot/SnapshotPage.tsx",
-          "line": 207,
-          "column": 45
         }
       ]
     },
@@ -600,7 +556,7 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 85,
+          "line": 82,
           "column": 6
         },
         {
@@ -796,18 +752,6 @@
         }
       ]
     },
-    "0ec1e85b0c3cfa65": {
-      "source": "调用详情",
-      "kind": "text",
-      "placeholders": [],
-      "refs": [
-        {
-          "file": "features/calls/CallDetails.tsx",
-          "line": 40,
-          "column": 26
-        }
-      ]
-    },
     "100fad4a0b3ab781": {
       "source": "近24小时",
       "kind": "text",
@@ -851,18 +795,6 @@
         }
       ]
     },
-    "117c113c3b45cf89": {
-      "source": "排队",
-      "kind": "text",
-      "placeholders": [],
-      "refs": [
-        {
-          "file": "features/calls/CallFlamePanel.tsx",
-          "line": 21,
-          "column": 14
-        }
-      ]
-    },
     "11996549601c918d": {
       "source": "添加并允许",
       "kind": "text",
@@ -882,7 +814,7 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 77,
+          "line": 74,
           "column": 6
         }
       ]
@@ -971,11 +903,6 @@
       "placeholders": [],
       "refs": [
         {
-          "file": "features/calls/CallFlamePanel.tsx",
-          "line": 125,
-          "column": 18
-        },
-        {
           "file": "features/calls/ConversationCostPanel.tsx",
           "line": 61,
           "column": 18
@@ -989,11 +916,6 @@
           "file": "features/home/metrics/HomeMetrics.tsx",
           "line": 96,
           "column": 14
-        },
-        {
-          "file": "features/snapshot/SnapshotPage.tsx",
-          "line": 152,
-          "column": 32
         }
       ]
     },
@@ -1018,18 +940,6 @@
           "file": "features/models/CursorModelEditor.tsx",
           "line": 162,
           "column": 322
-        }
-      ]
-    },
-    "14e43588f1e29d90": {
-      "source": "已复制 AI 态势 JSON",
-      "kind": "text",
-      "placeholders": [],
-      "refs": [
-        {
-          "file": "features/snapshot/SnapshotPage.tsx",
-          "line": 46,
-          "column": 14
         }
       ]
     },
@@ -1144,7 +1054,7 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 81,
+          "line": 78,
           "column": 6
         }
       ]
@@ -1172,32 +1082,6 @@
           "file": "features/calls/CallsPage.tsx",
           "line": 210,
           "column": 26
-        }
-      ]
-    },
-    "194e5865bf151eb7": {
-      "source": "进行中的调用：{count}",
-      "kind": "template",
-      "placeholders": [
-        "count"
-      ],
-      "refs": [
-        {
-          "file": "features/snapshot/SnapshotPage.tsx",
-          "line": 98,
-          "column": 28
-        }
-      ]
-    },
-    "1961666785f9812c": {
-      "source": "示例错误",
-      "kind": "text",
-      "placeholders": [],
-      "refs": [
-        {
-          "file": "features/snapshot/SnapshotPage.tsx",
-          "line": 181,
-          "column": 32
         }
       ]
     },
@@ -1474,18 +1358,6 @@
         }
       ]
     },
-    "1d3be4605d9df992": {
-      "source": "管理演练",
-      "kind": "text",
-      "placeholders": [],
-      "refs": [
-        {
-          "file": "features/snapshot/SnapshotPage.tsx",
-          "line": 84,
-          "column": 93
-        }
-      ]
-    },
     "1ded6559f626109d": {
       "source": "缓存读取",
       "kind": "text",
@@ -1598,23 +1470,6 @@
         }
       ]
     },
-    "203a0875a1371d78": {
-      "source": "功能开关",
-      "kind": "text",
-      "placeholders": [],
-      "refs": [
-        {
-          "file": "features/snapshot/SnapshotPage.tsx",
-          "line": 206,
-          "column": 28
-        },
-        {
-          "file": "features/snapshot/SnapshotPage.tsx",
-          "line": 210,
-          "column": 32
-        }
-      ]
-    },
     "20776f67453be105": {
       "source": "已开启极简模式",
       "kind": "text",
@@ -1622,7 +1477,7 @@
       "refs": [
         {
           "file": "shared/ui/CommandPalette.tsx",
-          "line": 93,
+          "line": 219,
           "column": 32
         }
       ]
@@ -1689,7 +1544,7 @@
       "refs": [
         {
           "file": "App.tsx",
-          "line": 21,
+          "line": 20,
           "column": 80
         },
         {
@@ -1737,21 +1592,6 @@
           "file": "features/settings/SettingsPage.tsx",
           "line": 166,
           "column": 15
-        }
-      ]
-    },
-    "22f0a0daabfe4584": {
-      "source": "{hours} 小时 {minutes} 分钟",
-      "kind": "template",
-      "placeholders": [
-        "hours",
-        "minutes"
-      ],
-      "refs": [
-        {
-          "file": "features/snapshot/SnapshotPage.tsx",
-          "line": 27,
-          "column": 10
         }
       ]
     },
@@ -1889,23 +1729,6 @@
         }
       ]
     },
-    "26a342573c96d89f": {
-      "source": "错误热点",
-      "kind": "text",
-      "placeholders": [],
-      "refs": [
-        {
-          "file": "features/snapshot/SnapshotPage.tsx",
-          "line": 169,
-          "column": 28
-        },
-        {
-          "file": "features/snapshot/SnapshotPage.tsx",
-          "line": 174,
-          "column": 32
-        }
-      ]
-    },
     "28384d7afd2e4fa6": {
       "source": "失败",
       "kind": "text",
@@ -2002,7 +1825,7 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 158,
+          "line": 155,
           "column": 7
         }
       ]
@@ -2226,7 +2049,7 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 157,
+          "line": 154,
           "column": 56
         }
       ]
@@ -2443,18 +2266,6 @@
         }
       ]
     },
-    "31aad3057708012a": {
-      "source": "服务运行时间",
-      "kind": "text",
-      "placeholders": [],
-      "refs": [
-        {
-          "file": "features/snapshot/SnapshotPage.tsx",
-          "line": 89,
-          "column": 30
-        }
-      ]
-    },
     "31abd0c78725c36b": {
       "source": "主模型能识图时直接使用原图。纯文本模型默认由 Grok Build 识图，也可指定视觉模型或 MCP。",
       "kind": "text",
@@ -2512,6 +2323,18 @@
           "file": "features/plugins/PluginResourcePanels.tsx",
           "line": 217,
           "column": 64
+        }
+      ]
+    },
+    "32c8d373afe08328": {
+      "source": "执行",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "shared/ui/CommandPalette.tsx",
+          "line": 441,
+          "column": 22
         }
       ]
     },
@@ -2616,7 +2439,7 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 173,
+          "line": 170,
           "column": 27
         }
       ]
@@ -2652,7 +2475,7 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 127,
+          "line": 124,
           "column": 43
         },
         {
@@ -2669,7 +2492,7 @@
       "refs": [
         {
           "file": "shared/ui/CommandPalette.tsx",
-          "line": 56,
+          "line": 134,
           "column": 21
         }
       ]
@@ -2838,18 +2661,6 @@
         }
       ]
     },
-    "3a0fb74abe2460b6": {
-      "source": "分块数",
-      "kind": "text",
-      "placeholders": [],
-      "refs": [
-        {
-          "file": "features/calls/CallFlamePanel.tsx",
-          "line": 109,
-          "column": 13
-        }
-      ]
-    },
     "3a237b991f7e9656": {
       "source": "{count} 个工件",
       "kind": "template",
@@ -2859,7 +2670,7 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 159,
+          "line": 156,
           "column": 49
         }
       ]
@@ -3179,8 +2990,13 @@
         },
         {
           "file": "shared/ui/CommandPalette.tsx",
-          "line": 142,
-          "column": 111
+          "line": 361,
+          "column": 25
+        },
+        {
+          "file": "shared/ui/CommandPalette.tsx",
+          "line": 445,
+          "column": 22
         }
       ]
     },
@@ -3302,29 +3118,15 @@
         }
       ]
     },
-    "44cdace20e3ea610": {
-      "source": "有 {count} 条活动故障规则",
-      "kind": "template",
-      "placeholders": [
-        "count"
-      ],
-      "refs": [
-        {
-          "file": "features/snapshot/SnapshotPage.tsx",
-          "line": 83,
-          "column": 32
-        }
-      ]
-    },
-    "454fb0c7b8a51dbe": {
-      "source": "追踪丢帧",
+    "452c7b10d57a86a7": {
+      "source": "页面",
       "kind": "text",
       "placeholders": [],
       "refs": [
         {
-          "file": "features/snapshot/SnapshotPage.tsx",
-          "line": 111,
-          "column": 30
+          "file": "shared/ui/CommandPalette.tsx",
+          "line": 82,
+          "column": 14
         }
       ]
     },
@@ -3335,8 +3137,8 @@
       "refs": [
         {
           "file": "shared/ui/CommandPalette.tsx",
-          "line": 146,
-          "column": 23
+          "line": 315,
+          "column": 25
         }
       ]
     },
@@ -3351,20 +3153,6 @@
           "file": "features/models/CursorSettingsPage.tsx",
           "line": 210,
           "column": 27
-        }
-      ]
-    },
-    "4669f107c2b6b360": {
-      "source": "近 24 小时异常：{count}",
-      "kind": "template",
-      "placeholders": [
-        "count"
-      ],
-      "refs": [
-        {
-          "file": "features/snapshot/SnapshotPage.tsx",
-          "line": 113,
-          "column": 31
         }
       ]
     },
@@ -3389,30 +3177,6 @@
           "file": "features/settings/AppLifecycleSettingsCard.tsx",
           "line": 128,
           "column": 17
-        }
-      ]
-    },
-    "47d2ca1352128196": {
-      "source": "成功率",
-      "kind": "text",
-      "placeholders": [],
-      "refs": [
-        {
-          "file": "features/snapshot/SnapshotPage.tsx",
-          "line": 142,
-          "column": 32
-        }
-      ]
-    },
-    "48269dff9f6154e7": {
-      "source": "语义搜索",
-      "kind": "text",
-      "placeholders": [],
-      "refs": [
-        {
-          "file": "features/snapshot/SnapshotPage.tsx",
-          "line": 32,
-          "column": 6
         }
       ]
     },
@@ -3681,7 +3445,7 @@
         },
         {
           "file": "shared/commands/registry.ts",
-          "line": 69,
+          "line": 105,
           "column": 34
         }
       ]
@@ -3724,8 +3488,8 @@
       "refs": [
         {
           "file": "shared/ui/CommandPalette.tsx",
-          "line": 108,
-          "column": 42
+          "line": 236,
+          "column": 14
         }
       ]
     },
@@ -3748,18 +3512,18 @@
       "refs": [
         {
           "file": "shared/ui/CommandPalette.tsx",
-          "line": 55,
+          "line": 133,
           "column": 16
         },
         {
           "file": "shared/ui/CommandPalette.tsx",
-          "line": 59,
-          "column": 16
+          "line": 138,
+          "column": 48
         },
         {
           "file": "shared/ui/CommandPalette.tsx",
-          "line": 142,
-          "column": 58
+          "line": 306,
+          "column": 21
         }
       ]
     },
@@ -3799,6 +3563,18 @@
           "file": "features/plugins/PluginResourcePanels.tsx",
           "line": 564,
           "column": 42
+        }
+      ]
+    },
+    "4da9d82778e63abc": {
+      "source": "调用记录",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "shared/ui/CommandPalette.tsx",
+          "line": 88,
+          "column": 14
         }
       ]
     },
@@ -3870,18 +3646,6 @@
           "file": "features/settings/TabSettingsCard.tsx",
           "line": 60,
           "column": 41
-        }
-      ]
-    },
-    "4f5df723d99de36b": {
-      "source": "间隔",
-      "kind": "text",
-      "placeholders": [],
-      "refs": [
-        {
-          "file": "features/calls/CallFlamePanel.tsx",
-          "line": 166,
-          "column": 26
         }
       ]
     },
@@ -3993,23 +3757,6 @@
         }
       ]
     },
-    "526ee61e928052c6": {
-      "source": "阶段时间轴",
-      "kind": "text",
-      "placeholders": [],
-      "refs": [
-        {
-          "file": "features/calls/CallFlamePanel.tsx",
-          "line": 60,
-          "column": 50
-        },
-        {
-          "file": "features/calls/CallFlamePanel.tsx",
-          "line": 137,
-          "column": 16
-        }
-      ]
-    },
     "5319e7374f78fb38": {
       "source": "已接管",
       "kind": "text",
@@ -4022,7 +3769,7 @@
         },
         {
           "file": "shell/AppLayout.tsx",
-          "line": 67,
+          "line": 66,
           "column": 51
         }
       ]
@@ -4123,18 +3870,6 @@
         }
       ]
     },
-    "54ee208e9e7f6109": {
-      "source": "逐块耗时",
-      "kind": "text",
-      "placeholders": [],
-      "refs": [
-        {
-          "file": "features/calls/CallFlamePanel.tsx",
-          "line": 160,
-          "column": 22
-        }
-      ]
-    },
     "552a5d4baf45d878": {
       "source": "Commit 提交代码模型设置",
       "kind": "text",
@@ -4171,8 +3906,8 @@
       "refs": [
         {
           "file": "shared/ui/CommandPalette.tsx",
-          "line": 181,
-          "column": 33
+          "line": 383,
+          "column": 24
         }
       ]
     },
@@ -4304,18 +4039,6 @@
           "file": "features/settings/SettingsPage.tsx",
           "line": 234,
           "column": 28
-        }
-      ]
-    },
-    "59eb8d03efea0057": {
-      "source": "阶段",
-      "kind": "text",
-      "placeholders": [],
-      "refs": [
-        {
-          "file": "features/calls/CallFlamePanel.tsx",
-          "line": 141,
-          "column": 20
         }
       ]
     },
@@ -4476,18 +4199,6 @@
         }
       ]
     },
-    "5d3e5e46be77c496": {
-      "source": "近 24 小时没有错误",
-      "kind": "text",
-      "placeholders": [],
-      "refs": [
-        {
-          "file": "features/snapshot/SnapshotPage.tsx",
-          "line": 172,
-          "column": 28
-        }
-      ]
-    },
     "5e84ea61e8386af7": {
       "source": "代理",
       "kind": "text",
@@ -4495,7 +4206,7 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 70,
+          "line": 67,
           "column": 6
         },
         {
@@ -4603,7 +4314,7 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 142,
+          "line": 139,
           "column": 56
         }
       ]
@@ -4689,11 +4400,6 @@
       ],
       "refs": [
         {
-          "file": "features/calls/CallFlamePanel.tsx",
-          "line": 127,
-          "column": 19
-        },
-        {
           "file": "features/home/metrics/HomeMetrics.tsx",
           "line": 55,
           "column": 5
@@ -4707,7 +4413,7 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 68,
+          "line": 65,
           "column": 6
         }
       ]
@@ -4731,18 +4437,13 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 64,
+          "line": 61,
           "column": 6
         },
         {
           "file": "features/calls/CallFiltersDialog.tsx",
           "line": 39,
           "column": 25
-        },
-        {
-          "file": "features/snapshot/SnapshotPage.tsx",
-          "line": 212,
-          "column": 32
         }
       ]
     },
@@ -4777,7 +4478,7 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 176,
+          "line": 173,
           "column": 45
         },
         {
@@ -4813,7 +4514,7 @@
       "refs": [
         {
           "file": "shared/api.ts",
-          "line": 847,
+          "line": 845,
           "column": 43
         }
       ]
@@ -4940,20 +4641,8 @@
       "refs": [
         {
           "file": "shared/commands/registry.ts",
-          "line": 62,
+          "line": 97,
           "column": 29
-        }
-      ]
-    },
-    "6744b4c6a9aa0038": {
-      "source": "已关闭",
-      "kind": "text",
-      "placeholders": [],
-      "refs": [
-        {
-          "file": "features/snapshot/SnapshotPage.tsx",
-          "line": 214,
-          "column": 95
         }
       ]
     },
@@ -5045,18 +4734,13 @@
       "placeholders": [],
       "refs": [
         {
-          "file": "features/calls/CallFlamePanel.tsx",
-          "line": 150,
-          "column": 82
-        },
-        {
           "file": "shared/commands/registry.ts",
-          "line": 58,
+          "line": 87,
           "column": 19
         },
         {
           "file": "shell/AppLayout.tsx",
-          "line": 44,
+          "line": 43,
           "column": 47
         }
       ]
@@ -5073,15 +4757,15 @@
         }
       ]
     },
-    "692768d601357323": {
-      "source": "近 24 小时调用",
+    "69b2c905697eb59f": {
+      "source": "从下一轮 Agent 请求开始使用精简提示词，仅保留 Shell，以及已配置的代码检索和浏览器工具。",
       "kind": "text",
       "placeholders": [],
       "refs": [
         {
-          "file": "features/snapshot/SnapshotPage.tsx",
-          "line": 103,
-          "column": 30
+          "file": "features/settings/AgentSettingsPage.tsx",
+          "line": 42,
+          "column": 21
         }
       ]
     },
@@ -5175,18 +4859,6 @@
         }
       ]
     },
-    "6c89c45154995870": {
-      "source": "分块序号",
-      "kind": "text",
-      "placeholders": [],
-      "refs": [
-        {
-          "file": "features/calls/CallFlamePanel.tsx",
-          "line": 164,
-          "column": 26
-        }
-      ]
-    },
     "6d1876364ac6457d": {
       "source": "代理方式",
       "kind": "text",
@@ -5209,18 +4881,6 @@
         }
       ]
     },
-    "6daca88c64b9e23a": {
-      "source": "复制 AI 态势 JSON",
-      "kind": "text",
-      "placeholders": [],
-      "refs": [
-        {
-          "file": "features/snapshot/SnapshotPage.tsx",
-          "line": 54,
-          "column": 76
-        }
-      ]
-    },
     "6e86570183c3cdd0": {
       "source": "当前已是最新版本",
       "kind": "text",
@@ -5240,8 +4900,8 @@
       "refs": [
         {
           "file": "shared/ui/CommandPalette.tsx",
-          "line": 205,
-          "column": 33
+          "line": 428,
+          "column": 14
         }
       ]
     },
@@ -5254,11 +4914,6 @@
           "file": "features/models/FaultPanel.tsx",
           "line": 112,
           "column": 22
-        },
-        {
-          "file": "features/snapshot/SnapshotPage.tsx",
-          "line": 72,
-          "column": 69
         }
       ]
     },
@@ -5298,18 +4953,6 @@
         }
       ]
     },
-    "70d6ac580a3c62b2": {
-      "source": "首字节",
-      "kind": "text",
-      "placeholders": [],
-      "refs": [
-        {
-          "file": "features/calls/CallFlamePanel.tsx",
-          "line": 23,
-          "column": 14
-        }
-      ]
-    },
     "711400b7589b0dc2": {
       "source": "超出上下文窗口",
       "kind": "text",
@@ -5346,7 +4989,7 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 100,
+          "line": 97,
           "column": 12
         }
       ]
@@ -5362,32 +5005,6 @@
           "file": "features/models/PresetsPanel.tsx",
           "line": 113,
           "column": 41
-        }
-      ]
-    },
-    "72fa94fb9099d00b": {
-      "source": "采集于 {time}",
-      "kind": "template",
-      "placeholders": [
-        "time"
-      ],
-      "refs": [
-        {
-          "file": "features/snapshot/SnapshotPage.tsx",
-          "line": 76,
-          "column": 24
-        }
-      ]
-    },
-    "730fbf60e580ae73": {
-      "source": "此调用仅记录阶段时间。开启详细模式后，新调用会记录逐块耗时。",
-      "kind": "text",
-      "placeholders": [],
-      "refs": [
-        {
-          "file": "features/calls/CallFlamePanel.tsx",
-          "line": 151,
-          "column": 14
         }
       ]
     },
@@ -5480,7 +5097,7 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 72,
+          "line": 69,
           "column": 6
         }
       ]
@@ -5494,18 +5111,6 @@
           "file": "features/settings/MigrationSettingsCard.tsx",
           "line": 70,
           "column": 72
-        }
-      ]
-    },
-    "7667cc9df82819d5": {
-      "source": "首个事件",
-      "kind": "text",
-      "placeholders": [],
-      "refs": [
-        {
-          "file": "features/calls/CallFlamePanel.tsx",
-          "line": 25,
-          "column": 14
         }
       ]
     },
@@ -5629,7 +5234,7 @@
       "refs": [
         {
           "file": "shared/api.ts",
-          "line": 843,
+          "line": 841,
           "column": 43
         }
       ]
@@ -5658,6 +5263,20 @@
         }
       ]
     },
+    "7aec0d4e24351354": {
+      "source": "{count} 项",
+      "kind": "template",
+      "placeholders": [
+        "count"
+      ],
+      "refs": [
+        {
+          "file": "shared/ui/CommandPalette.tsx",
+          "line": 448,
+          "column": 43
+        }
+      ]
+    },
     "7b19bd684bc43bad": {
       "source": "已清除全部演练",
       "kind": "text",
@@ -5665,7 +5284,7 @@
       "refs": [
         {
           "file": "shared/ui/CommandPalette.tsx",
-          "line": 97,
+          "line": 223,
           "column": 16
         }
       ]
@@ -5788,20 +5407,6 @@
         }
       ]
     },
-    "7d0107733d27edc7": {
-      "source": "远程设备：{count}",
-      "kind": "template",
-      "placeholders": [
-        "count"
-      ],
-      "refs": [
-        {
-          "file": "features/snapshot/SnapshotPage.tsx",
-          "line": 91,
-          "column": 31
-        }
-      ]
-    },
     "7d0acfbe540b98ac": {
       "source": "设备迁移",
       "kind": "text",
@@ -5821,7 +5426,7 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 74,
+          "line": 71,
           "column": 6
         }
       ]
@@ -5835,7 +5440,7 @@
       "refs": [
         {
           "file": "App.tsx",
-          "line": 69,
+          "line": 67,
           "column": 21
         }
       ]
@@ -6077,28 +5682,6 @@
         }
       ]
     },
-    "8371f975b472f78f": {
-      "source": "态势快照",
-      "kind": "text",
-      "placeholders": [],
-      "refs": [
-        {
-          "file": "features/snapshot/SnapshotPage.tsx",
-          "line": 60,
-          "column": 16
-        },
-        {
-          "file": "shared/commands/registry.ts",
-          "line": 54,
-          "column": 19
-        },
-        {
-          "file": "shell/AppLayout.tsx",
-          "line": 37,
-          "column": 47
-        }
-      ]
-    },
     "83b69cce0020a422": {
       "source": "在这台电脑上安装并登录 Antigravity CLI（agy），BYOK 会通过它的 ACP 通道同步可用模型。",
       "kind": "text",
@@ -6225,7 +5808,7 @@
       "refs": [
         {
           "file": "shared/commands/registry.ts",
-          "line": 65,
+          "line": 100,
           "column": 42
         }
       ]
@@ -6239,18 +5822,6 @@
           "file": "features/settings/LocalRunSettingsCard.tsx",
           "line": 60,
           "column": 20
-        }
-      ]
-    },
-    "8519850a06e93aff": {
-      "source": "到达时间",
-      "kind": "text",
-      "placeholders": [],
-      "refs": [
-        {
-          "file": "features/calls/CallFlamePanel.tsx",
-          "line": 165,
-          "column": 26
         }
       ]
     },
@@ -6278,12 +5849,12 @@
         },
         {
           "file": "shared/commands/registry.ts",
-          "line": 56,
+          "line": 85,
           "column": 16
         },
         {
           "file": "shell/AppLayout.tsx",
-          "line": 42,
+          "line": 41,
           "column": 44
         }
       ]
@@ -6295,18 +5866,13 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 69,
+          "line": 66,
           "column": 94
         },
         {
           "file": "features/settings/ExternalApiSettingsCard.tsx",
           "line": 40,
           "column": 29
-        },
-        {
-          "file": "features/snapshot/SnapshotPage.tsx",
-          "line": 35,
-          "column": 6
         }
       ]
     },
@@ -6476,18 +6042,6 @@
         }
       ]
     },
-    "8a4ef3e48e4e8a5a": {
-      "source": "已开启",
-      "kind": "text",
-      "placeholders": [],
-      "refs": [
-        {
-          "file": "features/snapshot/SnapshotPage.tsx",
-          "line": 214,
-          "column": 84
-        }
-      ]
-    },
     "8a8542f6964852dc": {
       "source": "下一页",
       "kind": "text",
@@ -6522,7 +6076,7 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 62,
+          "line": 59,
           "column": 6
         },
         {
@@ -6580,7 +6134,7 @@
       "refs": [
         {
           "file": "shared/commands/registry.ts",
-          "line": 72,
+          "line": 108,
           "column": 14
         }
       ]
@@ -6604,7 +6158,7 @@
       "refs": [
         {
           "file": "shell/AppLayout.tsx",
-          "line": 39,
+          "line": 38,
           "column": 29
         }
       ]
@@ -6657,18 +6211,6 @@
         }
       ]
     },
-    "8db245b6c9b79a23": {
-      "source": "供应商健康（24 小时）",
-      "kind": "text",
-      "placeholders": [],
-      "refs": [
-        {
-          "file": "features/snapshot/SnapshotPage.tsx",
-          "line": 126,
-          "column": 28
-        }
-      ]
-    },
     "8e2d04638a11a7cb": {
       "source": "只决定请求与响应的格式，不会改变请求地址。",
       "kind": "text",
@@ -6700,7 +6242,7 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 31,
+          "line": 29,
           "column": 19
         },
         {
@@ -6755,7 +6297,7 @@
       "refs": [
         {
           "file": "shared/commands/registry.ts",
-          "line": 52,
+          "line": 82,
           "column": 11
         },
         {
@@ -6798,23 +6340,6 @@
           "file": "features/models/PresetsPanel.tsx",
           "line": 104,
           "column": 28
-        }
-      ]
-    },
-    "924e6e703516d632": {
-      "source": "首个有效响应",
-      "kind": "text",
-      "placeholders": [],
-      "refs": [
-        {
-          "file": "features/calls/CallFlamePanel.tsx",
-          "line": 27,
-          "column": 14
-        },
-        {
-          "file": "features/calls/CallFlamePanel.tsx",
-          "line": 130,
-          "column": 18
         }
       ]
     },
@@ -6873,7 +6398,7 @@
         },
         {
           "file": "shell/AppLayout.tsx",
-          "line": 67,
+          "line": 66,
           "column": 62
         }
       ]
@@ -6938,18 +6463,6 @@
         }
       ]
     },
-    "95653d7d1f736d5c": {
-      "source": "尚无响应分块",
-      "kind": "text",
-      "placeholders": [],
-      "refs": [
-        {
-          "file": "features/calls/CallFlamePanel.tsx",
-          "line": 155,
-          "column": 24
-        }
-      ]
-    },
     "957244cdb9f232ab": {
       "source": "重新登录",
       "kind": "text",
@@ -6969,7 +6482,7 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 118,
+          "line": 115,
           "column": 49
         }
       ]
@@ -7059,7 +6572,7 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 113,
+          "line": 110,
           "column": 14
         }
       ]
@@ -7109,7 +6622,7 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 80,
+          "line": 77,
           "column": 6
         }
       ]
@@ -7171,7 +6684,7 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 121,
+          "line": 118,
           "column": 14
         }
       ]
@@ -7207,7 +6720,7 @@
       "refs": [
         {
           "file": "shared/ui/CommandPalette.tsx",
-          "line": 93,
+          "line": 219,
           "column": 47
         }
       ]
@@ -7236,7 +6749,7 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 66,
+          "line": 63,
           "column": 6
         },
         {
@@ -7328,20 +6841,6 @@
           "file": "features/plugins/PluginManagementPage.tsx",
           "line": 305,
           "column": 9
-        }
-      ]
-    },
-    "9dd13b13b74a6e19": {
-      "source": "首个事件：{time}",
-      "kind": "template",
-      "placeholders": [
-        "time"
-      ],
-      "refs": [
-        {
-          "file": "features/calls/CallFlamePanel.tsx",
-          "line": 132,
-          "column": 19
         }
       ]
     },
@@ -7920,7 +7419,7 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 71,
+          "line": 68,
           "column": 6
         }
       ]
@@ -8035,18 +7534,6 @@
         }
       ]
     },
-    "a81f09868b60270c": {
-      "source": "从下一轮 Agent 请求开始使用精简提示词，仅保留 Shell 和可用的代码检索、浏览器工具。",
-      "kind": "text",
-      "placeholders": [],
-      "refs": [
-        {
-          "file": "features/settings/AgentSettingsPage.tsx",
-          "line": 42,
-          "column": 21
-        }
-      ]
-    },
     "a8581cc00ff3c62e": {
       "source": "安装失败",
       "kind": "text",
@@ -8105,7 +7592,7 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 67,
+          "line": 64,
           "column": 6
         }
       ]
@@ -8117,7 +7604,7 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 76,
+          "line": 73,
           "column": 6
         }
       ]
@@ -8129,7 +7616,7 @@
       "refs": [
         {
           "file": "shared/ui/CommandPalette.tsx",
-          "line": 172,
+          "line": 369,
           "column": 53
         }
       ]
@@ -8182,11 +7669,6 @@
           "file": "features/home/metrics/HomeMetrics.tsx",
           "line": 89,
           "column": 14
-        },
-        {
-          "file": "features/snapshot/SnapshotPage.tsx",
-          "line": 140,
-          "column": 32
         }
       ]
     },
@@ -8226,18 +7708,6 @@
           "file": "shared/ui/ModelSelect.tsx",
           "line": 235,
           "column": 67
-        }
-      ]
-    },
-    "abc1992c87137c66": {
-      "source": "缓存预热",
-      "kind": "text",
-      "placeholders": [],
-      "refs": [
-        {
-          "file": "features/snapshot/SnapshotPage.tsx",
-          "line": 33,
-          "column": 6
         }
       ]
     },
@@ -8395,12 +7865,12 @@
         },
         {
           "file": "shell/AppLayout.tsx",
-          "line": 82,
+          "line": 81,
           "column": 64
         },
         {
           "file": "shell/AppLayout.tsx",
-          "line": 82,
+          "line": 81,
           "column": 125
         }
       ]
@@ -8412,7 +7882,7 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 78,
+          "line": 75,
           "column": 6
         }
       ]
@@ -8474,18 +7944,6 @@
           "file": "features/models/CursorSettingsPage.tsx",
           "line": 445,
           "column": 73
-        }
-      ]
-    },
-    "b1c5e73e1471e806": {
-      "source": "字节",
-      "kind": "text",
-      "placeholders": [],
-      "refs": [
-        {
-          "file": "features/calls/CallFlamePanel.tsx",
-          "line": 167,
-          "column": 26
         }
       ]
     },
@@ -8749,6 +8207,18 @@
         }
       ]
     },
+    "b6f00afa6537489b": {
+      "source": "清空搜索",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "shared/ui/CommandPalette.tsx",
+          "line": 346,
+          "column": 27
+        }
+      ]
+    },
     "b75a46aad3e7c132": {
       "source": "非缓存输入：{tokens}",
       "kind": "template",
@@ -8861,7 +8331,7 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 69,
+          "line": 66,
           "column": 6
         }
       ]
@@ -9060,18 +8530,6 @@
         }
       ]
     },
-    "be09c6d3fd137ca0": {
-      "source": "示例调用",
-      "kind": "text",
-      "placeholders": [],
-      "refs": [
-        {
-          "file": "features/snapshot/SnapshotPage.tsx",
-          "line": 185,
-          "column": 32
-        }
-      ]
-    },
     "bf57afd709694b55": {
       "source": "概览时间范围",
       "kind": "text",
@@ -9084,28 +8542,11 @@
         }
       ]
     },
-    "bfe8b824118c2bf7": {
-      "source": "火焰图 / TTFT",
-      "kind": "text",
-      "placeholders": [],
-      "refs": [
-        {
-          "file": "features/calls/CallDetails.tsx",
-          "line": 41,
-          "column": 26
-        }
-      ]
-    },
     "bff28dc96d2c495f": {
       "source": "首字耗时",
       "kind": "text",
       "placeholders": [],
       "refs": [
-        {
-          "file": "features/calls/CallFlamePanel.tsx",
-          "line": 120,
-          "column": 18
-        },
         {
           "file": "features/home/metrics/HomeMetrics.tsx",
           "line": 103,
@@ -9120,7 +8561,7 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 84,
+          "line": 81,
           "column": 6
         },
         {
@@ -9154,7 +8595,7 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 144,
+          "line": 141,
           "column": 52
         }
       ]
@@ -9173,6 +8614,18 @@
           "file": "features/calls/tokenParts.ts",
           "line": 58,
           "column": 37
+        }
+      ]
+    },
+    "c11330b85234f9c0": {
+      "source": "选择",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "shared/ui/CommandPalette.tsx",
+          "line": 437,
+          "column": 22
         }
       ]
     },
@@ -9257,7 +8710,7 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 142,
+          "line": 139,
           "column": 136
         }
       ]
@@ -9290,21 +8743,6 @@
           "file": "features/settings/MigrationSettingsCard.tsx",
           "line": 106,
           "column": 18
-        }
-      ]
-    },
-    "c41c3923582b86a0": {
-      "source": "近 1 小时：{calls} 次 · {chats} 个会话",
-      "kind": "template",
-      "placeholders": [
-        "calls",
-        "chats"
-      ],
-      "refs": [
-        {
-          "file": "features/snapshot/SnapshotPage.tsx",
-          "line": 105,
-          "column": 31
         }
       ]
     },
@@ -9404,20 +8842,8 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 79,
+          "line": 76,
           "column": 6
-        }
-      ]
-    },
-    "c65e6c6ea8ca51a2": {
-      "source": "流式输出",
-      "kind": "text",
-      "placeholders": [],
-      "refs": [
-        {
-          "file": "features/calls/CallFlamePanel.tsx",
-          "line": 31,
-          "column": 14
         }
       ]
     },
@@ -9469,18 +8895,6 @@
         }
       ]
     },
-    "c7b24e7997e96eaa": {
-      "source": "结束",
-      "kind": "text",
-      "placeholders": [],
-      "refs": [
-        {
-          "file": "features/calls/CallFlamePanel.tsx",
-          "line": 143,
-          "column": 20
-        }
-      ]
-    },
     "c7ea2c9bc43134bd": {
       "source": "编辑模型",
       "kind": "text",
@@ -9512,11 +8926,6 @@
           "file": "features/settings/AgentSettingsPage.tsx",
           "line": 45,
           "column": 20
-        },
-        {
-          "file": "features/snapshot/SnapshotPage.tsx",
-          "line": 34,
-          "column": 6
         }
       ]
     },
@@ -9556,7 +8965,7 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 69,
+          "line": 66,
           "column": 50
         },
         {
@@ -9573,7 +8982,7 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 65,
+          "line": 62,
           "column": 6
         },
         {
@@ -9714,18 +9123,6 @@
         }
       ]
     },
-    "cc78bb5dd8ad396e": {
-      "source": "没有可用的阶段时间",
-      "kind": "text",
-      "placeholders": [],
-      "refs": [
-        {
-          "file": "features/calls/CallFlamePanel.tsx",
-          "line": 135,
-          "column": 64
-        }
-      ]
-    },
     "cce7678852fc4d17": {
       "source": "允许直接执行",
       "kind": "text",
@@ -9776,11 +9173,6 @@
           "file": "features/settings/SettingsPage.tsx",
           "line": 222,
           "column": 20
-        },
-        {
-          "file": "features/snapshot/SnapshotPage.tsx",
-          "line": 31,
-          "column": 6
         }
       ]
     },
@@ -9830,7 +9222,7 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 75,
+          "line": 72,
           "column": 6
         },
         {
@@ -9948,18 +9340,6 @@
         }
       ]
     },
-    "d2bb025a2e51c410": {
-      "source": "开始",
-      "kind": "text",
-      "placeholders": [],
-      "refs": [
-        {
-          "file": "features/calls/CallFlamePanel.tsx",
-          "line": 142,
-          "column": 20
-        }
-      ]
-    },
     "d2d648bd1c94b7f9": {
       "source": "认证",
       "kind": "text",
@@ -10015,21 +9395,6 @@
           "file": "features/settings/AgentSettingsPage.tsx",
           "line": 52,
           "column": 26
-        }
-      ]
-    },
-    "d3bea962e06bc358": {
-      "source": "{days} 天 {hours} 小时",
-      "kind": "template",
-      "placeholders": [
-        "days",
-        "hours"
-      ],
-      "refs": [
-        {
-          "file": "features/snapshot/SnapshotPage.tsx",
-          "line": 26,
-          "column": 27
         }
       ]
     },
@@ -10236,18 +9601,6 @@
         }
       ]
     },
-    "d8847f8c28ff773b": {
-      "source": "供应商 / 模型",
-      "kind": "text",
-      "placeholders": [],
-      "refs": [
-        {
-          "file": "features/snapshot/SnapshotPage.tsx",
-          "line": 131,
-          "column": 32
-        }
-      ]
-    },
     "d896c62fb6712bda": {
       "source": "启用 {model}",
       "kind": "template",
@@ -10294,7 +9647,7 @@
       "refs": [
         {
           "file": "shell/AppLayout.tsx",
-          "line": 50,
+          "line": 49,
           "column": 54
         }
       ]
@@ -10320,7 +9673,7 @@
       "refs": [
         {
           "file": "shared/ui/CommandPalette.tsx",
-          "line": 45,
+          "line": 123,
           "column": 66
         }
       ]
@@ -10689,7 +10042,7 @@
       "refs": [
         {
           "file": "shared/ui/CommandPalette.tsx",
-          "line": 102,
+          "line": 228,
           "column": 16
         }
       ]
@@ -10713,7 +10066,7 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 181,
+          "line": 178,
           "column": 49
         }
       ]
@@ -10779,7 +10132,7 @@
         },
         {
           "file": "shell/AppLayout.tsx",
-          "line": 41,
+          "line": 40,
           "column": 29
         }
       ]
@@ -10791,7 +10144,7 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 143,
+          "line": 140,
           "column": 33
         }
       ]
@@ -10983,12 +10336,12 @@
       "refs": [
         {
           "file": "shared/commands/registry.ts",
-          "line": 53,
+          "line": 83,
           "column": 16
         },
         {
           "file": "shell/AppLayout.tsx",
-          "line": 38,
+          "line": 37,
           "column": 44
         }
       ]
@@ -11000,8 +10353,8 @@
       "refs": [
         {
           "file": "shared/ui/CommandPalette.tsx",
-          "line": 152,
-          "column": 24
+          "line": 321,
+          "column": 26
         }
       ]
     },
@@ -11019,18 +10372,6 @@
           "file": "features/settings/CommitSettingsCard.tsx",
           "line": 200,
           "column": 24
-        }
-      ]
-    },
-    "e3719e8cad54ef96": {
-      "source": "↑ ↓ 选择 · Enter 执行 · Esc 关闭",
-      "kind": "text",
-      "placeholders": [],
-      "refs": [
-        {
-          "file": "shared/ui/CommandPalette.tsx",
-          "line": 207,
-          "column": 41
         }
       ]
     },
@@ -11176,23 +10517,6 @@
         }
       ]
     },
-    "e664d226325d624b": {
-      "source": "响应分块间隔",
-      "kind": "text",
-      "placeholders": [],
-      "refs": [
-        {
-          "file": "features/calls/CallFlamePanel.tsx",
-          "line": 101,
-          "column": 50
-        },
-        {
-          "file": "features/calls/CallFlamePanel.tsx",
-          "line": 147,
-          "column": 33
-        }
-      ]
-    },
     "e6b58f5fe9e78051": {
       "source": "编辑 {model}",
       "kind": "template",
@@ -11276,11 +10600,6 @@
       "placeholders": [],
       "refs": [
         {
-          "file": "features/calls/CallFlamePanel.tsx",
-          "line": 144,
-          "column": 20
-        },
-        {
           "file": "features/calls/CallList.tsx",
           "line": 76,
           "column": 42
@@ -11354,11 +10673,6 @@
           "file": "features/home/metrics/HomeMetrics.tsx",
           "line": 71,
           "column": 14
-        },
-        {
-          "file": "features/snapshot/SnapshotPage.tsx",
-          "line": 154,
-          "column": 32
         }
       ]
     },
@@ -11422,20 +10736,6 @@
         }
       ]
     },
-    "eb71ac78c85c4dae": {
-      "source": "总耗时：{time}",
-      "kind": "template",
-      "placeholders": [
-        "time"
-      ],
-      "refs": [
-        {
-          "file": "features/calls/CallFlamePanel.tsx",
-          "line": 122,
-          "column": 19
-        }
-      ]
-    },
     "eba54690937bc532": {
       "source": "账号管理",
       "kind": "text",
@@ -11484,6 +10784,11 @@
           "file": "features/models/PresetsPanel.tsx",
           "line": 160,
           "column": 26
+        },
+        {
+          "file": "shared/ui/CommandPalette.tsx",
+          "line": 84,
+          "column": 14
         }
       ]
     },
@@ -11596,7 +10901,7 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 81,
+          "line": 78,
           "column": 20
         }
       ]
@@ -11625,6 +10930,18 @@
         }
       ]
     },
+    "f1de1e2621deb2e1": {
+      "source": "预设",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "shared/ui/CommandPalette.tsx",
+          "line": 86,
+          "column": 14
+        }
+      ]
+    },
     "f1e024b4a6017793": {
       "source": "二进制载荷可能包含凭据，已省略原始内容，保留事件信息。",
       "kind": "text",
@@ -11632,7 +10949,7 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 180,
+          "line": 177,
           "column": 37
         }
       ]
@@ -11668,7 +10985,7 @@
       "refs": [
         {
           "file": "shared/commands/registry.ts",
-          "line": 65,
+          "line": 100,
           "column": 28
         }
       ]
@@ -11736,7 +11053,7 @@
       "refs": [
         {
           "file": "shared/ui/CommandPalette.tsx",
-          "line": 45,
+          "line": 123,
           "column": 52
         }
       ]
@@ -11762,7 +11079,7 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 173,
+          "line": 170,
           "column": 16
         },
         {
@@ -11813,12 +11130,12 @@
         },
         {
           "file": "shared/commands/registry.ts",
-          "line": 57,
+          "line": 86,
           "column": 18
         },
         {
           "file": "shell/AppLayout.tsx",
-          "line": 43,
+          "line": 42,
           "column": 46
         }
       ]
@@ -11858,18 +11175,6 @@
           "file": "features/home/overview/OverviewTimeRangeFilter.tsx",
           "line": 102,
           "column": 19
-        }
-      ]
-    },
-    "f865dcab74f32116": {
-      "source": "服务在线",
-      "kind": "text",
-      "placeholders": [],
-      "refs": [
-        {
-          "file": "features/snapshot/SnapshotPage.tsx",
-          "line": 71,
-          "column": 52
         }
       ]
     },
@@ -11913,18 +11218,6 @@
           "file": "shared/ui/ModelSelect.tsx",
           "line": 170,
           "column": 21
-        }
-      ]
-    },
-    "f982e924e06bf7f9": {
-      "source": "运行中的任务",
-      "kind": "text",
-      "placeholders": [],
-      "refs": [
-        {
-          "file": "features/snapshot/SnapshotPage.tsx",
-          "line": 94,
-          "column": 30
         }
       ]
     },
@@ -12046,18 +11339,6 @@
           "file": "features/settings/AppLifecycleSettingsCard.tsx",
           "line": 162,
           "column": 25
-        }
-      ]
-    },
-    "fb48367b485caec5": {
-      "source": "导出 JSON",
-      "kind": "text",
-      "placeholders": [],
-      "refs": [
-        {
-          "file": "features/snapshot/SnapshotPage.tsx",
-          "line": 56,
-          "column": 12
         }
       ]
     },
@@ -12220,18 +11501,6 @@
           "file": "features/plugins/PluginResourcePanels.tsx",
           "line": 113,
           "column": 73
-        }
-      ]
-    },
-    "fdc1183b68106c4e": {
-      "source": "未激活",
-      "kind": "text",
-      "placeholders": [],
-      "refs": [
-        {
-          "file": "features/snapshot/SnapshotPage.tsx",
-          "line": 222,
-          "column": 64
         }
       ]
     },

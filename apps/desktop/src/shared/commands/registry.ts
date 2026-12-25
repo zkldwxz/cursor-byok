@@ -1,7 +1,12 @@
 //! Ranks localized command names and keywords without changing the order of equal matches.
+export type CommandKind = "page" | "action" | "preset" | "search" | "call";
+export type CommandSectionKey = "pages" | "actions" | "presets" | "calls";
+
 export interface Command {
   id: string;
   label: string;
+  kind?: CommandKind;
+  subtitle?: string;
   keywords?: string;
   run: () => void | Promise<void>;
 }
@@ -32,6 +37,31 @@ export function moveSelection(index: number, direction: 1 | -1, count: number) {
   return count ? (index + direction + count) % count : -1;
 }
 
+const sectionOrder: CommandSectionKey[] = ["pages", "actions", "presets", "calls"];
+const sectionByKind: Record<CommandKind, CommandSectionKey> = {
+  page: "pages",
+  action: "actions",
+  preset: "presets",
+  search: "calls",
+  call: "calls",
+};
+export function commandSection(kind: CommandKind = "action"): CommandSectionKey {
+  return sectionByKind[kind];
+}
+export function groupCommands(commands: Command[]): { key: CommandSectionKey; commands: Command[] }[] {
+  const buckets = new Map<CommandSectionKey, Command[]>();
+  for (const command of commands) {
+    const key = commandSection(command.kind);
+    const bucket = buckets.get(key);
+    if (bucket) bucket.push(command);
+    else buckets.set(key, [command]);
+  }
+  return sectionOrder.flatMap((key) => {
+    const items = buckets.get(key);
+    return items?.length ? [{ key, commands: items }] : [];
+  });
+}
+
 type CommandContext = {
   navigate: (to: string) => void;
   minimal: boolean | null;
@@ -51,25 +81,32 @@ export function createCommands(ctx: CommandContext): Command[] {
   const pages = [
     ["/", t("数据概览"), "overview home"],
     ["/calls", t("调用详细"), "calls traces"],
-    ["/snapshot", t("态势快照"), "snapshot health"],
     ["/harness/cursor", "Grok Build", "grok build cursor models providers"],
     ["/agent", t("Agent 设置"), "agent minimal semantic search browser devtools local run"],
     ["/plugins", t("插件配置"), "plugins"],
     ["/settings", t("系统设置"), "settings"],
   ];
   return [
-    ...pages.map(([path, label, keywords]) => ({ id: path, label, keywords, run: () => ctx.navigate(path) })),
-    { id: "refresh", label: t("刷新总览"), keywords: "refresh overview", run: ctx.refresh },
+    ...pages.map(([path, label, keywords]) => ({
+      id: path,
+      label,
+      kind: "page" as const,
+      keywords,
+      run: () => ctx.navigate(path),
+    })),
+    { id: "refresh", label: t("刷新总览"), kind: "action" as const, keywords: "refresh overview", run: ctx.refresh },
     ...(ctx.minimal === null ? [] : [{
       id: "minimal",
       label: ctx.minimal ? t("关闭极简模式") : t("开启极简模式"),
+      kind: "action" as const,
       keywords: "minimal mode",
       run: ctx.toggleMinimal,
     }]),
-    { id: "clear-drills", label: t("清除全部演练"), keywords: "clear faults drills", run: ctx.clearFaults },
+    { id: "clear-drills", label: t("清除全部演练"), kind: "action" as const, keywords: "clear faults drills", run: ctx.clearFaults },
     ...ctx.presets.filter((p) => p.id !== ctx.activePreset).map((p) => ({
       id: "preset:" + p.id,
       label: t("激活预设：{name}", { name: p.name }),
+      kind: "preset" as const,
       keywords: "activate preset " + p.name,
       run: () => ctx.activate(p.id),
     })),

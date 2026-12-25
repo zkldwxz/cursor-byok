@@ -14,11 +14,11 @@ test("opaque ids stay in one segment and requests keep the local origin and abor
     return Response.json({});
   });
   const signal = new AbortController().signal;
-  await api.flame("a/b?#", signal);
+  await api.conversationCost("a/b?#", signal);
   await api.saveFault({ model_hash: "a/b", mode: "timeout", status_code: 503, after_ms: 42 });
   await api.deletePreset("a/b");
   assert.deepEqual(calls.map(([p, i]) => [p, i.method ?? "GET"]), [
-    ["/__byok-api__/api/llm-calls/a%2Fb%3F%23/flame", "GET"],
+    ["/__byok-api__/api/conversations/a%2Fb%3F%23/cost", "GET"],
     ["/__byok-api__/api/provider/faults", "PUT"],
     ["/__byok-api__/api/provider/presets/a%2Fb", "DELETE"],
   ]);
@@ -38,7 +38,7 @@ function demo(t) {
   installDemoApi();
 }
 
-test("demo presets reorder only selected models and fault drills update the snapshot", async (t) => {
+test("demo presets reorder only selected models and fault drills follow provider state", async (t) => {
   demo(t);
   const models = await api.models();
   const hashes = [models[2].model_hash, models[0].model_hash];
@@ -52,32 +52,22 @@ test("demo presets reorder only selected models and fault drills update the snap
   for (const mode of ["error", "timeout", "stall", "garbage"]) {
     await api.saveFault({ model_hash: hashes[0], mode, after_ms: 10, status_code: 503 });
     assert.equal((await api.faults()).rules.find((r) => r.model_hash === hashes[0]).mode, mode);
-    const snapshot = await api.snapshot();
-    assert.equal(snapshot.providers.find((p) => p.model_hash === hashes[0]).fault_mode, mode);
-    assert.ok(snapshot.service.active_fault_rules > 0);
   }
   await api.removeFault(hashes[0]);
   await api.clearFaults();
-  assert.equal((await api.snapshot()).service.active_fault_rules, 0);
+  assert.equal((await api.faults()).rules.length, 0);
   await api.deletePreset(preset.id);
   assert.equal((await api.presets()).active_preset_id, null);
 });
 
-test("filtered demo calls provide timed phases with or without chunks and a redacted per-chat download", async (t) => {
+test("filtered demo calls search by id and expose a redacted per-chat download", async (t) => {
   demo(t);
   const calls = await api.calls();
   const first = calls[0];
   assert.deepEqual((await api.calls({ q: first.call_id, limit: 1 })).map((c) => c.call_id), [first.call_id]);
   assert.equal((await api.calls({ q: "no-such-call" })).length, 0);
-  for (const detailed of [true, false]) {
-    const call = calls.find((c) => c.detailed === detailed);
-    assert.ok(call);
-    const flame = await api.flame(call.call_id);
-    assert.equal(flame.call_id, call.call_id);
-    assert.ok(flame.phases.length >= 4);
-    assert.equal(flame.chunks.length > 0, detailed);
-    assert.ok(flame.phases.every((p) => p.end_ms - p.start_ms === p.duration_ms));
-  }
+  const detail = await api.call(first.call_id);
+  assert.equal(detail.call.call_id, first.call_id);
   const cost = await api.conversationCost(first.conversation_id);
   assert.equal(cost.call_count, calls.filter((c) => c.conversation_id === first.conversation_id).length);
   assert.ok(cost.tool_hotspots.length > 0);
@@ -86,7 +76,6 @@ test("filtered demo calls provide timed phases with or without chunks and a reda
   assert.equal(pack.conversation_id, cost.conversation_id);
   assert.equal(pack.cost.call_count, cost.call_count);
   assert.doesNotMatch(JSON.stringify(pack), /Bearer |authorization"|api_key"|cookie"/i);
-  await assert.rejects(api.flame("missing"));
   await assert.rejects(api.conversationCost("missing"));
 });
 
@@ -115,11 +104,8 @@ test("the demo pack reconciles mixed currencies and never includes another conve
     const expected = cost.calls.filter((c) => c.currency === total.currency).reduce((sum, c) => sum + c.estimated_cost, 0);
     assert.equal(total.total_cost, expected);
   }
-  const detail = await api.call(first.call_id), flame = await api.flame(first.call_id);
-  assert.deepEqual(
-    flame.chunks.map((c) => [c.seq, c.offset_ms, c.bytes]),
-    detail.response_chunks.map((c) => [c.seq, c.received_offset_ms, c.byte_count]),
-  );
+  const detail = await api.call(first.call_id);
+  assert.ok(detail.response_chunks.length > 0);
 });
 test("demo preset selection survives a reload while temporary fault rules do not", async (t) => {
   const values = new Map();

@@ -11,7 +11,6 @@ import { updateStore } from "./shared/store/updateStore";
 
 import { EmptyState } from "./shared/ui/EmptyState";
 
-const SnapshotPage=lazy(()=>import("./features/snapshot/SnapshotPage").then(m=>({default:m.SnapshotPage})));
 const CallsPage=lazy(()=>import("./features/calls/CallsPage").then(m=>({default:m.CallsPage})));
 const CursorSettingsPage=lazy(()=>import("./features/models/CursorSettingsPage").then(m=>({default:m.CursorSettingsPage})));
 const PluginManagementPage=lazy(()=>import("./features/plugins/PluginManagementPage").then(m=>({default:m.PluginManagementPage})));
@@ -30,7 +29,6 @@ export function App() {
           <Route element={<AppFrame />}>
             <Route element={<AppLayout />}>
               <Route index element={<HomePage />} />
-              <Route path="snapshot" element={deferred(<SnapshotPage />)} />
               <Route path="calls" element={deferred(<CallsPage />)} />
               <Route path="harness/cursor" element={deferred(<CursorSettingsPage />)} />
               <Route path="agent" element={deferred(<AgentSettingsPage />)} />

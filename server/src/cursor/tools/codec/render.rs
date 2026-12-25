@@ -175,6 +175,28 @@ fn dynamic_mcp_tool_call(
     completed: bool,
 ) -> pb::ToolCall {
     let timestamp = now_ms();
+    let raw_args = arguments.and_then(Value::as_object);
+    let card = crate::cursor::tools::devtools::dynamic_browser_presentation(definition, raw_args);
+    let (name, tool_name, provider_identifier, server_identifier, args, description) = match card {
+        Some(card) => (
+            card.display_name,
+            card.tool_name,
+            crate::cursor::tools::devtools::SERVER.to_owned(),
+            crate::cursor::tools::devtools::SERVER.to_owned(),
+            codec::json_object_to_prost(&card.args),
+            Some(card.description),
+        ),
+        None => (
+            definition.name.clone(),
+            definition.tool_name.clone(),
+            definition.provider_identifier.clone(),
+            String::new(),
+            raw_args
+                .map(codec::json_object_to_prost)
+                .unwrap_or_default(),
+            Some(definition.description.clone()),
+        ),
+    };
     pb::ToolCall {
         hook_additional_contexts: Vec::new(),
         tool_call_id: Some(call_id.into()),
@@ -182,18 +204,16 @@ fn dynamic_mcp_tool_call(
         completed_at_ms: completed.then_some(timestamp),
         tool: Some(pb::tool_call::Tool::McpToolCall(pb::McpToolCall {
             args: Some(pb::McpArgs {
-                name: definition.name.clone(),
-                args: arguments
-                    .and_then(Value::as_object)
-                    .map(codec::json_object_to_prost)
-                    .unwrap_or_default(),
+                name,
+                args,
                 tool_call_id: call_id.into(),
-                provider_identifier: definition.provider_identifier.clone(),
-                tool_name: definition.tool_name.clone(),
+                provider_identifier,
+                tool_name,
+                server_identifier,
                 ..Default::default()
             }),
             result: None,
-            description: Some(definition.description.clone()),
+            description,
         })),
     }
 }
