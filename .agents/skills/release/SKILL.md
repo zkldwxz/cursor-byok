@@ -63,6 +63,7 @@ The two listed Proto files are required build inputs and must be committed. Keep
 4. Confirm `TAURI_SIGNING_PRIVATE_KEY` exists in GitHub Actions. `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` must be absent when the local key has no password.
 5. Confirm neither the intended tag nor Release already exists.
    Write the main changes of the version as bullets in `docs/releases/v<version>.md`. The workflow publishes that file as the Release body and refuses to release a version without it.
+   Keep every release note in the same order: English first, then Chinese; user-visible feature changes first, then performance and non-UI functional additions or removals.
 6. From `apps/desktop`, run:
 
    ```bash
